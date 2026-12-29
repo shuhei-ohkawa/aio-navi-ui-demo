@@ -781,6 +781,7 @@ function trialLanding(m) {
 <div class="trial-pitch">
 <h1>ChatGPTやGeminiに、<br>あなたの会社は紹介されていますか？</h1>
 <p>AI検索で選ばれるための不足を、7項目・約1分で判定します。無料・登録不要でスコアと判定まで見られます。改善施策の具体策は、無料登録後に表示します。</p>
+<p><a class="trial-button" href="/trial">無料でスコアを見る（約1分）</a></p>
 ${boundary()}
 </div>
 <section class="trial-panel trial-start">
@@ -1400,7 +1401,9 @@ function preview(){
    '/privacy':['プライバシーポリシー','体験版の回答はこのブラウザ内だけに保持され、外部送信されません。本番の取り扱いは登録前に掲載します。'],
    '/terms':['利用規約','体験版は確認用です。正式な提供条件・運営者情報は本番登録前に掲載します。'],
    '/dashboard':['管理画面','体験版では企業登録の体験を終えると施策診断画面に進めます。'],
-   '/password/forgot':['パスワードの再設定','体験版ではパスワードは使っていません。']}[page];
+   '/password/forgot':['パスワードの再設定','体験版ではパスワードは使っていません。'],
+   '/company/results':['AI検索の流入と成果','体験版では見本の数値をAI流入の見本で確認できます。本番では登録企業の実績を表示します。'],
+   '/company/ga4':['GA4照合','GA4設定は弊社が担当し、貴社はアクセス許可のみです。基本は設定込み（初期費用0円）で、複雑な場合のみ任意サポート別料金です。']}[page.split('#')[0]];
   if(info)return show(`<section class="card"><h1>${info[0]}</h1><p>${info[1]}</p><p><a href="${report?'/trial/result':'/'}">${report?'診断結果に戻る':'診断を始める'}</a></p></section>`);
   return show(`<section class="card"><h1>このページは体験版では開けません</h1><p>リンク先が見つかりませんでした。診断に戻って続けてください。</p><p><a href="${report?'/trial/result':'/'}">${report?'診断結果に戻る':'診断を始める'}</a></p></section>`);
  }
