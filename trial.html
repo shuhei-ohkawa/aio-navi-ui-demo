@@ -347,6 +347,31 @@ table{min-width:570px}
  .trial .trial-topics li:nth-child(5){grid-column:span 2}
 }
 
+.trial .trial-boundary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;max-width:640px}
+.trial .trial-boundary>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.trial .trial-boundary h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.trial .trial-boundary ul,.trial .trial-assure,.trial .trial-value{margin:0;padding-left:18px;font-size:14px}
+.trial .trial-micro{font-size:13px}
+.trial .trial-help{display:block;margin-top:4px;color:var(--muted)}
+.trial .trial-score{display:flex;gap:20px;align-items:center;margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
+.trial .trial-score-num{font:700 56px/1 Avenir,sans-serif;color:var(--accent)}
+.trial .trial-score-unit{color:var(--muted);font-weight:700}
+.trial .trial-bar{height:10px;background:#d7e8e2;border-radius:5px;overflow:hidden;margin:8px 0}
+.trial .trial-bar span{display:block;height:100%;background:var(--accent)}
+.trial .trial-topgap,.trial .trial-checks{margin:16px 0;padding:14px 16px;border-left:4px solid var(--accent);background:#fff}
+.trial .trial-locked-title{margin-top:20px}
+.trial .trial-key{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}
+.trial .trial-blur{filter:blur(4px);user-select:none;color:var(--muted)}
+.trial .trial-list h3{margin:0;font-size:18px}
+.trial .trial-list h3 span{font-size:13px;color:var(--muted)}
+.trial .trial-panel .trial-assure{margin-top:12px;color:#d9ecee}
+.trial .trial-value li{margin:6px 0}
+.trial .trial-operator{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.trial .trial-ga4{color:var(--ink)}
+@media(max-width:560px){.trial .trial-boundary{grid-template-columns:1fr}.trial .trial-score{flex-direction:column;align-items:flex-start;gap:8px}.trial .trial-score-num{font-size:44px}}
+.trial{overflow-wrap:anywhere}
+.trial .trial-topics li{padding-inline:2px}
+
 #market{--ink:#153646;--sea:#006855;--frost:#e5f4ef;--line:#d5e0e1;--muted:#526874;line-height:1.72;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #market *{box-sizing:border-box}
 #market h1,#market h2,#market h3,#market p{margin:0}
@@ -468,11 +493,21 @@ table{min-width:570px}
  #market .mk-judge,#market .mk-prior{padding:12px}
 }
 
+.mk-sub{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.mk-sub label{display:inline-flex;gap:5px;align-items:center;margin:4px 12px 4px 0}
+.mk-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;background:#f4faf7}
+.mk-card h3{margin:0 0 8px}
+.mk-card dl{margin:0}
+.mk-card dl>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.mk-card dt{font-weight:700;color:var(--accent)}
+.mk-card dd{margin:0}
+@media(max-width:560px){.mk-card dl>div{grid-template-columns:1fr;gap:2px}}
+
 main:focus{outline:none}.period a[aria-current]{background:#006b62;color:white;padding:5px 12px;border-radius:6px;text-decoration:none}.nav a[href="/ai-sample"]{color:#006b62}.nav a:last-child{margin-left:auto;color:var(--accent)}
 .top .badge{background:#89ecce;color:#113549}.top span:last-child{font-size:13px}
 @media(max-width:620px){.top{gap:6px 12px}.top span:last-child{flex-basis:100%}.nav{gap:0 12px}.nav a{font-size:12px}}
 </style></head><body>
-<header><div class="top"><a class="brand" href="/">AIO</a><span class="badge">オフライン体験版</span><span>メール送信・実登録なし　／　再読み込みでリセット</span></div></header>
+<header><div class="top"><a class="brand" href="/">AIO</a><span class="badge">オフライン体験版</span><span>メール送信・実登録なし　／　回答はブラウザ内に保持</span></div></header>
 <div class="navwrap"><nav class="nav" aria-label="体験版の操作"></nav></div>
 <main tabindex="-1"><noscript>この体験版はJavaScriptを有効にしたブラウザでご覧ください。</noscript></main>
 <footer>体験用の画面です。実際の企業情報や個人情報は入力しないでください。</footer>
@@ -538,13 +573,22 @@ function marketing({kit={},evidence={},road=""}={}){
  ['retention','利用定着・追加提案','既存顧客の利用状況や追加要望を把握していますか','利用開始時のつまずきを調べて案内を改善する。既存相談は新規成果と分ける',4],
  ['test','広告とLPの改善実験','変更点を一つに絞って有効問い合わせを比較していますか','同じ条件で訴求を一つだけ変え、受付総数と有効率を併記する',3]]
  };
- const items=Object.entries(groups).flatMap(([group,rows])=>rows.map(([id,name,question,task,priority,paid])=>({group,id,name,question,task,priority,paid:paid||''})));
+ const subs={
+  seo:'利用者の悩み・目的・利用場面ごとに答えるページがそろい、表面的な検索意図の先にある最終目的まで支援でき、疑問が同一ページ・同一導線で完結しますか。比較表と推薦根拠、向いている人・いない人、デメリットが早い位置にありますか',
+  comparison:'選ぶ基準、費用、流れ、注意点など、比較して決めるための情報と、比較表・推薦根拠・向いている人・いない人・デメリットが早い位置にありますか。情報提供だけでなく、機能・体験・診断・相談・資料など次の行動で課題解消に近づけますか',
+  tech:'title・canonical・noindex・サイトマップ・構造化データ・内部リンクの公開前確認が済んでいますか。主要情報（機能・条件・料金・流れ）が初期HTMLで読め、JS描画だけに依存していませんか',
+  measure:'公開後監査の証拠が残り、表示・クリック・CTRを期間比較できていますか。未確認事項を公開ページに反映していませんか',
+  lp:'入口ページで目的を達成でき、登録・遷移・入力の手数が最小ですか。入口ページから問い合わせ・予約までの導線と、担当者の専門性が分かりますか',
+  case:'事例に、誰のどんな悩みをどう解決したかと、選ばれた理由が書かれていますか'
+ };
+ const items=Object.entries(groups).flatMap(([group,rows])=>rows.map(([id,name,question,task,priority,paid])=>({group,id,name,question,sub:subs[id]||'',task,priority,paid:paid||''})));
  const item=id=>items.find(x=>x.id===id);
  const canPlan=s=>['weak','none','paused'].includes(s);
  const stages={unknown:'状況を確認',weak:'改善を企画',none:'新規に企画',paused:'休止理由を確認して再設計',live:'経過を確認',na:'今回は見送り'};
- function draft(def,company,chaty){
+ function draft(def,company,chaty,sub=''){
   const problem=chaty?'LINEで購入者へのフォローを始めたいEC・通販担当者':company.name+'を検討する事業者';
-  return {audience:problem,body:(chaty?kit[def.id]:'')||[def.task,'想定する相手　'+problem,'案内先　'+company.name+'の相談窓口','検証する内容　相談理由、対象外の理由、見込み客が次に進めなかった箇所を記録する。'].join('\n'),
+  const subNote=sub==='no'?'副問の不足を先に埋める：'+def.sub:sub==='part'?'副問は一部できている。残りの論点を一つずつ確認する：'+def.sub:sub==='yes'?'副問は満たしている。維持しながら次の一手に進む。':'';
+  return {audience:problem,body:(chaty?kit[def.id]:'')||[def.task,...(subNote?[subNote]:[]),'想定する相手　'+problem,'案内先　'+company.name+'の相談窓口','検証する内容　相談理由、対象外の理由、見込み客が次に進めなかった箇所を記録する。'].join('\n'),
     rule:def.paid?'上限到達時は配信を止める。対象外の検索や反応が続く場合は広告と対象条件を見直す。':'問い合わせを有効・保留・対象外に分け、対象外の理由から改善点を一つ選ぶ。'};
  }
  function recommend(stats){
@@ -630,190 +674,200 @@ ${rows.length?`<p>流入の判定根拠　参照元 ${number(t.entries-t.tagged-
 }
 function trialModel(core){
  const profiles=[
-  ['dev','システム開発・IT','search seo referral meta','受発注システム 開発 相談','発注前に依頼範囲と予算を整理する方法','開発前後の業務フロー','業務の課題と希望時期','既存の取引先や制作会社'],
-  ['shop','店舗・来店予約','meta search referral seo','地域名 初回予約','初来店の流れと予約前の準備','来店からサービス完了までの流れ','希望日時と初回来店かどうか','来店経験のあるお客様'],
-  ['ec','EC・通販','meta seo search referral','商品カテゴリ まとめ買い 相談','用途別の選び方と納期の確認方法','使い方と贈る場面','用途と必要な数量','過去に購入したお客様'],
-  ['home','住宅・リフォーム','seo search referral meta','地域名 リフォーム 見積もり','改修前に確認する建物の条件と見積項目','掲載許可を得た施工例','対象地域と希望する工事','施工を依頼したことのある方や仲介会社'],
-  ['learn','教育・スクール','search meta seo referral','地域名 体験レッスン','初心者が体験前に確認したいこと','体験レッスンの様子','受講目的と体験希望日','受講経験のある方'],
-  ['general','その他','search seo referral meta','サービス名 比較 相談','依頼先を選ぶ前に確認する条件','利用場面と解決する課題','相談の目的と検討時期','取引先や既存のお客様']
+  ['dev','システム開発・IT','発注前に依頼範囲と予算を整理する方法','業務の課題と希望時期'],
+  ['shop','店舗・来店予約','初来店の流れと予約前の準備','希望日時と初回来店かどうか'],
+  ['ec','EC・通販','用途別の選び方と納期の確認方法','用途と必要な数量'],
+  ['home','住宅・リフォーム','改修前に確認する建物の条件と見積項目','対象地域と希望する工事'],
+  ['learn','教育・スクール','初心者が体験前に確認したいこと','受講目的と体験希望日'],
+  ['general','その他','依頼先を選ぶ前に確認する条件','相談の目的と検討時期']
  ];
  const industries=profiles.map(([id,label])=>({id,label}));
  const options=[['unknown','わからない'],['none','未実施'],['weak','改善したい'],['live','実施中'],['na','対象外']].map(([id,label])=>({id,label}));
- const keys=['search','seo','ai_search','meta','referral','form','measure'];
- const questions=[
-  '社名を知らない人にも届くよう、悩みや用途に合わせて検索広告を出していますか？',
-  '相談の前によく聞かれる質問を、検索できる記事にしていますか？',
-  'ChatGPTやGeminiなどの回答から、記事や相談ページに訪問者を呼び込む取り組みをしていますか？',
-  'InstagramやFacebookで、検討中の人に向けた広告を配信していますか？',
-  '顧客や提携先から紹介を受けるための専用の案内がありますか？',
-  'スマートフォンから迷わず相談できるよう、フォームを改善していますか？',
-  'どの施策から来た問い合わせが有効だったか、確認できていますか？'
- ];
- const reasons=[
-  '具体的な悩みを検索している人に、相談の入口を示せます。出稿前に予算と停止条件を決めましょう。',
-  '商談前の疑問に答える記事を用意すると、検討中の人が自分に合うか判断できます。',
-  'AIの回答で紹介されても、訪問や相談につながるとは限りません。質問に答える記事に相談先を添え、どのAIサービスから有効な問い合わせが届いたかを確認します。',
-  '写真や短い動画で使い方を示せる施策です。小さな予算で反応を比較してから継続を判断します。',
-  '紹介元ごとに案内を分けると、どの経路から具体的な相談が届いたかを確かめられます。',
-  '相談したい人が途中で迷うと、集客を増やしても問い合わせにつながりにくくなります。',
-  '先に流入元と有効判定を結びつけると、継続する施策を問い合わせの質で比べられます。'
- ];
- const focus={ai_search:'AI検索からの訪問を相談につなげる',search:'相談につながる検索語を試す',seo:'検討中の疑問に記事で答える',meta:'利用場面を広告で伝える',referral:'紹介からの相談を増やす',form:'スマホからの相談を簡単にする',measure:'問い合わせと流入元をつなぐ'};
+ const keys=['ai','comparison','tech','ai_search','measure','form','definition'];
+ const defs={
+  ai:{field:'AIでの紹介・引用の確認',weight:20,question:'ChatGPTやGeminiに代表的な質問をしたとき、自社が紹介・引用されているか確認していますか？',help:'紹介されても相談につながるとは限りません。まず「名前が出るか」を確かめる項目です。',gap:'AIの回答で自社が出ているか未確認だと、選ばれていないことに気づけません。',first:'代表質問を非指名18問＋指名2問に整理し、4つのAIで各3回、言及・引用・出典URLを記録する。',criteria:'週次測定で言及率・引用率の変化を見る。8〜12週の観測で判断し、短期で止めない。'},
+  comparison:{field:'引用される一次情報',weight:15,question:'比較・選び方、料金、事例など、AIが引用できる一次情報のページがありますか？',help:'比較表・向いている人／いない人・デメリットまで書くと、選ばれる材料になります。',gap:'比較ページや事例がないと、AIに選ばれる材料が不足します。',first:'「{topic}」を質問形式で取り上げ、冒頭に結論、比較表、向く人・向かない人、相談先を1ページにまとめる。',criteria:'そのページがAI回答の出典に採用されたか、AI経由の閲覧が増えたかで見る。'},
+  tech:{field:'ページの読み取りやすさ',weight:10,question:'主要ページの内容（機能・条件・料金・流れ）は、初期HTMLで読める状態ですか？',help:'JSで後から描画されるだけだと、AIや検索に内容が伝わらないことがあります。',gap:'主要情報が初期HTMLで読めないと、AIが内容を把握できません。',first:'主要ページのtitle・canonical・noindex・サイトマップ・構造化データと、初期HTMLで読める範囲を確認する。',criteria:'検索登録状況と、AI回答での出典採用の有無で確認する。'},
+  ai_search:{field:'AI経由の相談導線',weight:20,question:'AIの回答から来た人が、記事を経て相談まで進める導線がありますか？',help:'紹介されても、相談先が見つからなければ問い合わせにはなりません。',gap:'AI経由の訪問を受け止める相談導線がないと、紹介されても相談に変わりません。',first:'「{topic}」の記事に結論・自社の根拠・相談先を明示し、AIサービス別に流入と有効問い合わせを比べる。',criteria:'AI経由の閲覧→相談クリック→有効問い合わせの3段階で見る。'},
+  measure:{field:'AI経由の計測（GA4）',weight:15,question:'どのAIサービスから来た問い合わせが有効だったか、確認できていますか？',help:'GA4設定は弊社が担当し、貴社はアクセス許可のみで始められます。',gap:'AI経由の流入と有効判定が結びついていないと、成果を比べられません。',first:'GA4設定は弊社が担当（貴社はアクセス許可のみ）。施策別URLからテスト相談を送り、受付番号・流入元・判定を同じ記録で追えるか確認する。',criteria:'AI経由の有効問い合わせ件数と有効率で、続ける施策を決める。'},
+  form:{field:'スマホでの相談完了',weight:10,question:'スマートフォンから迷わず相談を完了できるフォームになっていますか？',help:'入力項目が多いと、AI経由で来た人も途中で離れます。',gap:'相談フォームで離脱すると、集客を増やしても問い合わせにつながりません。',first:'入力項目を連絡先と{fields}に絞り、スマホで完了まで試す。',criteria:'相談クリックから受付完了までの転換率と、対象外の割合で見る。'},
+  definition:{field:'有効問い合わせの基準',weight:10,question:'「有効な問い合わせ」の基準（営業・サポート・重複の区別）が決まっていますか？',help:'基準がないと、成果報酬の対象でも施策の良し悪しでも揉める元になります。',gap:'有効の基準が曖昧だと、施策の成果を判定できません。',first:'相談例を有効・保留・対象外に分け、担当者と判定期限を決める。',criteria:'判定済みの有効率と、対象外の理由の内訳で毎週確認する。'}
+ };
+ const statusLabel={unknown:'未確認',none:'未実施',weak:'改善したい',live:'実施中',na:'対象外'};
+ const currentText={none:'まだ取り組んでいない',weak:'取り組んでいるが改善の余地がある',unknown:'状況が未確認',live:'実施中',na:'対象外'};
  function model(input={},validate=false){
-  const selected=profiles.find(p=>p[0]===input.industry);
-  const [,,order,keyword,topic,creative,fields,partner]=selected||profiles.at(-1);
-  const tasks=[
-   '「'+keyword+'」を参考に検索語を絞り、相談先を明示した広告文を作る。',
-   '「'+topic+'」をテーマに、よくある質問と相談先を1記事にまとめる。',
-   '「'+topic+'」を質問形式で取り上げ、冒頭に結論、自社の事例と根拠、相談先を掲載する。公開後はAI経由の流入と有効問い合わせを比べる。',
-   creative+'を見せる案を2つ用意し、同じ相談先に案内して反応を比較する。',
-   partner+'が共有できる案内文と、紹介専用のURLを用意する。',
-   '入力項目を連絡先と'+fields+'に絞り、スマホで完了まで試す。',
-   '施策別URLからテスト相談を送り、受付番号・流入元・企業の判定を同じ記録で追えるか確認する。'
-  ];
-  const q=keys.map((id,i)=>({id,name:core.item(id).name,question:questions[i],task:tasks[i],reason:reasons[i]}));
+  const selected=profiles.find(p=>p[0]===input.industry)||profiles.at(-1);
+  const [industry,industryLabel,topic,fields]=selected;
+  let error='';
+  if(validate&&input.industry&&!profiles.some(p=>p[0]===input.industry))error='業種の選択を確認してください。迷う場合は「その他」のままで進めます。';
   const answers={};
-  let error=validate&&!selected?'業種を選んでください。迷う場合は「その他」を選べます。':'';
   for(const id of keys){
    const value=Object.hasOwn(input,id)?input[id]:'unknown';
    if(options.some(o=>o.id===value))answers[id]=value;
    else{answers[id]='unknown';if(validate)error='選択肢を確認して、もう一度お試しください。';}
   }
-  const unknown=keys.filter(k=>answers[k]==='unknown').length;
-  const priority=['measure','form','ai_search',...order.split(' ')];
-  const eligible=priority.filter(id=>['none','weak'].includes(answers[id]));
-  const recommendations=eligible.slice(0,3).map(id=>({...q.find(x=>x.id===id),status:answers[id]}));
-  if(validate&&!error&&unknown===keys.length)error='1つ以上の項目で「わからない」以外の回答を選んでください。';
-  return {industries,industry:selected?.[0]||'',industryLabel:selected?.[1]||'',options,questions:q,answers,recommendations,
-   answered:keys.length-unknown,unknown,gaps:eligible.length,focus:focus[eligible[0]]||(unknown?'未確認の項目を確かめる':'ほかの施策も点検する'),error,stamp:'',hasTrial:false,open:true};
+  const questions=keys.map(id=>{const d=defs[id];return{id,name:core.item(id).name,field:d.field,weight:d.weight,question:d.question,help:d.help,gap:d.gap,
+   card:{first:d.first.replace('{topic}',topic).replace('{fields}',fields),criteria:d.criteria,
+    owner:id==='measure'?'弊社が設定し、貴社はGA4のアクセス許可のみ':'弊社が企画・制作し、貴社の承認後に実行',
+    cost:id==='measure'?'基本は設定込み（初期費用0円）。GA4自体が無い・権限が複雑な場合のみ任意サポート別料金':'初期費用0円・成果報酬は有効問い合わせのみ。媒体費は施策ごとに別途合意'}};});
+  let got=0,base=0;
+  for(const id of keys){const a=answers[id];if(a==='na'||a==='unknown')continue;base+=defs[id].weight;got+=defs[id].weight*(a==='live'?1:a==='weak'?0.5:0);}
+  const score=base?Math.round(100*got/base):null;
+  const grade=score==null?'未確認':score>=80?'A（選ばれる土台あり）':score>=60?'B（あと一歩）':score>=40?'C（要改善）':'D（まず土台から）';
+  const unknown=keys.filter(k=>answers[k]==='unknown');
+  const severity={none:2,weak:1};
+  const ranked=keys.filter(k=>severity[answers[k]]).sort((a,b)=>severity[answers[b]]*defs[b].weight-severity[answers[a]]*defs[a].weight||keys.indexOf(a)-keys.indexOf(b));
+  const recommendations=ranked.slice(0,3).map(id=>({...questions.find(x=>x.id===id),status:answers[id],statusLabel:statusLabel[answers[id]],current:currentText[answers[id]]}));
+  const gapFields=ranked.map(id=>({id,field:defs[id].field,status:answers[id],statusLabel:statusLabel[answers[id]]}));
+  const checks=unknown.map(id=>({id,field:defs[id].field}));
+  return {industries,industry,industryLabel,options,questions,answers,recommendations,gapFields,checks,
+   score,grade,confidence:base,answered:keys.length-unknown.length,unknown:unknown.length,gaps:ranked.length,
+   topGap:recommendations[0]?{field:recommendations[0].field,gap:recommendations[0].gap}:null,
+   focus:recommendations[0]?recommendations[0].field+'の不足を埋める':unknown.length?'未確認の項目を確かめる':'実施中の質を点検する',
+   error,stamp:'',hasTrial:false,open:true};
  }
  function importAnswers(view,userId,at){
- const answers={};
- for(const [id,status] of Object.entries(view.answers)){
-  if(status==='unknown')continue;
-  const rank=view.recommendations.findIndex(d=>d.id===id);
-  answers[id]={status,priority:rank!==-1?Math.min(2,rank+1):core.item(id).priority,note:'お試し診断での自己申告（'+view.industryLabel+'）',
-   by:userId,at,trialIndustry:view.industry};
- }
- return answers;
+  const answers={};
+  for(const [id,status] of Object.entries(view.answers)){
+   if(status==='unknown')continue;
+   const rank=view.recommendations.findIndex(d=>d.id===id);
+   answers[id]={status,priority:rank!==-1?Math.min(2,rank+1):core.item(id).priority,note:'AIOお試し診断での自己申告（'+view.industryLabel+'）',by:userId,at,trialIndustry:view.industry};
+  }
+  return answers;
  }
  return {model,keys,importAnswers};
 }
 function trialViews(esc,css,items,preview=false){
 const scope = `${new Set(items.map(item => item.group)).size}分野・${items.length}項目`;
-const method = 'ご回答に基づく簡易診断です。Webサイトの調査やAIによる分析は行いません。';
-const support = '<p>現在、新規登録の受付開始前です。<a href="/support">窓口に相談する</a></p>';
-const fees = `<section class="trial-fees"><h2>料金</h2>
+const method = '自己申告に基づく簡易判定です。登録後の施策診断でサイト内容とAI回答での紹介状況を確認します。';
+const support = '<p>現在、新規登録の受付開始前です。診断結果はこの画面で確認できます。<a href="/support">窓口に相談する</a></p>';
+const assurance = '<ul class="trial-assure"><li>登録は無料</li><li>営業電話なし（メールのみ）</li><li>初期費用0円・成果報酬は有効問い合わせのみ</li></ul>';
+const ga4note = '<p class="trial-ga4"><b>GA4設定は弊社が担当します。</b>貴社はアクセス許可のみ。基本は設定込み（初期費用0円）で、GA4自体が無い・権限が複雑な場合のみ任意サポート別料金です。</p>';
+const fees = `<section class="trial-fees" id="fees"><h2>料金</h2>
 <p><strong>初期費用0円・成果報酬制（詳細は相談）</strong></p>
 <p>成果報酬の対象は、AIOの有効送客に紐づき、合意した条件の適用開始日以降に受け付けた問い合わせのうち、貴社が有効と判定したものだけです。閲覧・クリック・送客には成果報酬がかかりません。</p>
+${ga4note}
 <p>広告の媒体費は施策ごとに負担者と上限を別途合意します。<a href="/guide#fees">料金の詳しい仕組み</a></p></section>`;
+const operator = `<section class="trial-operator"><h2>運営について</h2><p>AIOナビは、AI検索で選ばれるための診断・改善・週次測定を、成果報酬制で支援するサービスです。運営者情報・所在地・連絡先は<a href="/terms">利用規約</a>と<a href="/privacy">プライバシーポリシー</a>に掲載します。お問い合わせは<a href="/support">サポート窓口</a>からどうぞ。</p></section>`;
 
 function page(m, body) {
-  return `<style>${css}</style><div class="trial">${m.error ? `<div role="alert" class="flash ng">${esc(m.error)}</div>` : ''}${body}</div>`;
+  return `<style>${css}</style><div class="trial">${m.error ? `<div role="alert" class="flash ng" tabindex="-1" data-trial-error>${esc(m.error)}</div>` : ''}${body}</div>`;
 }
-
 function industryField(m) {
-  return `<label class="trial-industry">業種
-<select name="industry" required><option value="">業種を選択してください</option>
+  return `<label class="trial-industry">業種（任意）
+<select name="industry">
 ${m.industries.map(({id,label}) => `<option value="${esc(id)}"${id === m.industry ? ' selected' : ''}>${esc(label)}</option>`).join('')}
 </select></label>`;
 }
-
-// LP用の短い見出しと線画。表示順は設問と揃える。
 const topics = {
-  search: ['検索広告', '<circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 11h8m-8 4h5"/>'],
-  seo: ['SEO記事', '<path d="M6 3h14l6 6v20H6zM19 3v7h7M11 15h10m-10 5h10m-10 5h5"/>'],
-  ai_search: ['AI検索', '<path d="M5 5h22v17H15l-7 6v-6H5z"/><path d="M16 8l1.6 4.2L22 14l-4.4 1.6L16 20l-1.6-4.4L10 14l4.4-1.8z"/>'],
-  meta: ['SNS広告', '<path d="M4 12h7l15-7v20l-15-6H4zM11 12v7m-5 0 3 8h5l-3-8m18-6v4"/>'],
-  referral: ['顧客紹介', '<circle cx="8" cy="13" r="4"/><circle cx="23" cy="8" r="4"/><path d="M2 26a6 6 0 0 1 12 0m3-6a6 6 0 0 1 12 0m-10 6h9m-3-3 3 3-3 3"/>'],
-  form: ['相談フォーム', '<path d="M17 5H4v23h23V17M9 12h5m-5 5h2m-2 5h2M15 22l1-5L27 6l4 4-11 11z"/>'],
-  measure: ['効果測定', '<path d="M4 4v24h25M10 22v-5m7 5V12m7 10V7"/>']
+  ai: ['紹介・引用の確認','<path d="M5 5h22v17H15l-7 6v-6H5z"/><path d="M16 8l1.6 4.2L22 14l-4.4 1.6L16 20l-1.6-4.4L10 14l4.4-1.8z"/>'],
+  comparison: ['引用される一次情報','<path d="M6 3h14l6 6v20H6zM19 3v7h7M11 15h10m-10 5h10m-10 5h5"/>'],
+  tech: ['読み取りやすさ','<path d="M9 8 4 16l5 8M23 8l5 8-5 8M18 5l-4 22"/>'],
+  ai_search: ['AI経由の相談導線','<circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 11h8m-8 4h5"/>'],
+  measure: ['計測（GA4）','<path d="M4 4v24h25M10 22v-5m7 5V12m7 10V7"/>'],
+  form: ['相談フォーム','<path d="M17 5H4v23h23V17M9 12h5m-5 5h2m-2 5h2M15 22l1-5L27 6l4 4-11 11z"/>'],
+  definition: ['有効の基準','<path d="M6 16l7 7L27 8M4 28h24"/>']
 };
-
+function boundary(){
+ return `<div class="trial-boundary"><div><h3>無料で見られるもの</h3><ul><li>総合スコアと判定</li><li>不足している分野名</li><li>不足の根拠を1つ</li></ul></div>
+<div><h3>無料登録後に見られるもの</h3><ul><li>優先施策の順位と具体策</li><li>週次測定での言及・引用の変化</li><li>GA4設定込み（許可のみ）</li></ul></div></div>`;
+}
 function trialLanding(m) {
   const list = m.questions.map(q => {
-    const [label, drawing] = topics[q.id];
-    return `<li><svg viewBox="0 0 33 33" width="29" height="29" aria-hidden="true">${drawing}</svg>${label}</li>`;
+    const [label, drawing] = topics[q.id]||[q.field,'<circle cx="16" cy="16" r="10"/>'];
+    return `<li><svg viewBox="0 0 33 33" width="29" height="29" aria-hidden="true">${drawing}</svg>${esc(label)}</li>`;
   }).join('');
   return page(m, `<div class="trial-hero">
 <div class="trial-pitch">
-<h1>問い合わせを増やすなら、<br>何から見直す？</h1>
-<p>検索広告やSEO、ChatGPT・GeminiなどのAI検索からの流入まで。業種と${m.questions.length}項目の実施状況を選ぶと、優先したい施策と具体的な進め方を、最大3つご提案します。</p>
+<h1>ChatGPTやGeminiに、<br>あなたの会社は紹介されていますか？</h1>
+<p>AI検索で選ばれるための不足を、7項目・約1分で判定します。無料・登録不要でスコアと判定まで見られます。改善施策の具体策は、無料登録後に表示します。</p>
+${boundary()}
 </div>
 <section class="trial-panel trial-start">
-<h2>無料お試し診断</h2><p>結果を見るまで、登録・メールアドレス不要</p>
+<h2>AIO無料診断</h2><p>約1分・7問・メール不要</p>
 ${m.hasTrial ? '<a class="trial-button" href="/trial/result">前回の診断結果を見る</a>' : ''}
 <form method="get" action="/trial">${industryField(m)}
-<button class="trial-button${m.hasTrial ? ' trial-secondary' : ''}">${m.hasTrial ? '回答を見直す' : '無料で診断を始める'}</button></form>
+<button class="trial-button${m.hasTrial ? ' trial-secondary' : ''}">${m.hasTrial ? '回答を見直す' : '無料でスコアを見る（約1分）'}</button>
+<p class="trial-micro">業種は任意です。分からない項目は「わからない」のままで進めます。</p></form>
 </section>
 <ul class="trial-topics" aria-label="診断する${m.questions.length}項目">${list}</ul>
 </div>
 <p class="trial-method">${method}</p>
 <section class="trial-service">
-<div><h2>診断のあとも、集客をサポート</h2>
-<p>AIOでは、${scope}から集客施策を検討できます。担当者が広告原稿や企業専用の集客サイトを制作し、貴社の承認後に施策を実行します。どの施策が有効な問い合わせにつながったかを確認し、次の改善をご提案します。</p>
+<div><h2>診断のあとも、AI検索で選ばれる状態を測り続けます</h2>
+<p>登録後は${scope}の施策診断に進めます。代表質問（非指名18問＋指名2問）を週次で測定し、言及・引用の変化と、AI経由の有効問い合わせを結びつけて改善します。</p>
 <p><a href="/guide">ご利用の流れを見る</a>${preview?'　<a href="/ai-sample">AIサービス別の成果を見る（見本）</a>':''}</p></div>
-<div>${m.signedIn?'<a class="trial-link" href="/dashboard">管理画面へ戻る</a>':m.open ? `<a class="trial-link" href="${m.hasTrial ? '/signup?from=trial' : '/signup'}">${m.hasTrial ? '回答を引き継いで企業登録する' : '診断せずに企業登録する'}</a>` : support}
+<div>${m.signedIn?'<a class="trial-link" href="/dashboard">管理画面へ戻る</a>':m.open ? `<a class="trial-link" href="${m.hasTrial ? '/signup?from=trial' : '/signup'}">${m.hasTrial ? '無料登録して改善施策を見る' : '診断せずに企業登録する'}</a>${assurance}` : support}
 ${m.signedIn||preview?'':'<p>登録済みの方は<a href="/login">ログイン</a></p>'}</div>
-</section>${fees}`);
+</section>${operator}${fees}`);
 }
-
 function questionField(m, q, index) {
   const status = m.answers[q.id] || 'unknown';
   const choices = m.options.map(({id, label}) => `<label><input type="radio" name="${esc(q.id)}" value="${esc(id)}"${status === id ? ' checked' : ''}>${esc(label)}</label>`).join('');
   return `<fieldset class="trial-question">
-<legend><b><span>${index + 1}</span>${esc(q.name)}</b>${esc(q.question)}</legend>
+<legend><b><span>${index + 1}</span>${esc(q.field)}</b>${esc(q.question)}<small class="trial-help">${esc(q.help)}</small></legend>
 <div class="trial-choices">${choices}</div></fieldset>`;
 }
-
 function trialForm(m) {
   return page(m, `<form method="post" action="/trial" class="trial-sheet">
-<div class="trial-intro"><div><h1>集客の取り組みを教えてください</h1>
-<p>1項目以上お答えください。不明な項目は「わからない」のままで進めます。<br>実施中で見直したい項目は「改善したい」を選んでください。</p></div>
+<div class="trial-intro"><div><h1>AI検索で選ばれる土台を教えてください</h1>
+<p>約1分・7問・メール不要。不明な項目は「わからない」のままで進めます（未確認として判定します）。<br>実施中で見直したい項目は「改善したい」を選んでください。</p></div>
 ${industryField(m)}</div>
 ${m.questions.map((q, i) => questionField(m, q, i)).join('')}
 <div class="trial-submit"><div><b>登録・メールアドレス不要</b>
-<p>${preview?'体験版の回答は、この画面を再読み込みすると消えます。':'回答は7日間、同じブラウザで確認・変更できます。<a href="/privacy" target="_blank" rel="noopener">回答の取り扱い</a>'}</p></div>
-<button class="trial-button">無料で診断結果を見る</button></div>
+<p>${preview?'体験版の回答は、このブラウザ内に保持され、再読み込みしても消えません。':'回答は7日間保管し、登録で引き継げます。同じブラウザで確認・変更できます。<a href="/privacy" target="_blank" rel="noopener">回答の取り扱い</a>'}</p></div>
+<button class="trial-button">無料でスコアと判定を見る</button></div>
 ${m.hasTrial ? '<a href="/trial/result">変更せずに前回の結果に戻る</a>' : ''}
 </form><p class="trial-method">${method}</p>`);
 }
-
-function candidates(m) {
-  if (!m.recommendations.length) {
-    return `<div class="trial-empty"><h2>今の回答では、優先候補はありません</h2>
-<p>「未実施」または「改善したい」と答えた施策から候補を選びます。${m.unknown ? '「わからない」とした項目は、状況を確認してから回答を変更できます。' : ''}</p></div>`;
-  }
-  return `<ol class="trial-list">${m.recommendations.map((r, i) => `<li>
-<span class="trial-rank" aria-hidden="true">${i + 1}</span>
-<div><h2>${esc(r.name)} <span>${esc(m.options.find(o => o.id === r.status)?.label)}</span></h2>
-<p>${esc(r.reason)}</p><p class="trial-task"><b>まずやること</b>${esc(r.task)}</p></div></li>`).join('')}</ol>`;
+function scoreBlock(m){
+ if(m.score==null)return `<div class="trial-score"><div><span class="trial-score-num">—</span><span class="trial-score-unit">/ 100</span></div>
+ <div><h2>判定：未確認</h2><p>「わからない」が多いため、スコアは出していません。未確認の項目を確認すると判定できます。登録後の施策診断では、確認方法から一緒に進めます。</p></div></div>`;
+ return `<div class="trial-score"><div><span class="trial-score-num">${esc(m.score)}</span><span class="trial-score-unit">/ 100</span></div>
+ <div><h2>判定：${esc(m.grade)}</h2>
+ <div class="trial-bar" role="img" aria-label="AIO対応度 ${esc(m.score)}点"><span style="width:${esc(m.score)}%"></span></div>
+ <p>自己申告7項目の重み付け平均です（実施中100・改善したい50・未実施0）。「わからない／対象外」は分母から外しています。判定の確からしさ：${esc(m.confidence)}%</p></div></div>`;
 }
-
+function lockedCards(m){
+ const cards=m.gapFields.slice(0,3);
+ if(!cards.length)return '';
+ return `<h2 class="trial-locked-title">不足している分野（具体策は登録後）</h2><ol class="trial-list">${cards.map((g,i)=>`<li>
+<span class="trial-rank" aria-hidden="true">${i + 1}</span>
+<div><h3>${esc(g.field)} <span>${esc(g.statusLabel)}</span></h3>
+<p class="trial-locked" aria-label="改善施策は無料登録後に表示します"><span class="trial-key" aria-hidden="true">鍵</span> 改善施策と進め方は、無料登録後に表示します。</p>
+<p class="trial-blur" aria-hidden="true">まずやること　代表質問の作り方と、1週間で終わる単位の具体策、判定基準、担当と費用の目安</p>
+</div></li>`).join('')}</ol>`;
+}
 function trialResult(m) {
-  const count = m.recommendations.length;
+  const hasGaps=m.gapFields.length>0;
   return page(m, `<div class="trial-report"><section class="trial-sheet">
-<h1>お試し診断の結果</h1>
+<h1>AIO診断の結果</h1>
 <p class="trial-focus"><b>${esc(m.industryLabel)}</b>　${esc(m.focus)}</p>
-${count ? `<p>「未実施」「改善したい」の${esc(m.gaps)}項目から、優先候補を${count}件選びました。</p>` : ''}
-${candidates(m)}
+${scoreBlock(m)}
+${m.topGap?`<div class="trial-topgap"><h2>まず知ってほしい不足</h2><p><b>${esc(m.topGap.field)}</b>：${esc(m.topGap.gap)}</p></div>`:''}
+${hasGaps?lockedCards(m):`<div class="trial-empty"><h2>今の回答では、大きな不足は見当たりません</h2>
+<p>実施中が多い結果です。登録後の施策診断で、実施の質（引用されているか、有効相談につながっているか）を点検できます。</p></div>`}
+${m.checks.length?`<div class="trial-checks"><h2>未確認の項目（${m.checks.length}件）</h2><p>${m.checks.map(c=>esc(c.field)).join('、')} は「わからない」のため未確認です。登録後に確認方法を示します。</p></div>`:''}
 ${preview?'<p><a href="/ai-sample">AI検索からの流入と問い合わせを見る（見本）</a></p>':''}
 <details class="trial-review"><summary>回答内容を確認する（${m.answered} / ${m.questions.length} 項目に回答）</summary>
-<dl>${m.questions.map(q=>`<div><dt>${esc(q.name)}</dt><dd>${esc(m.options.find(o=>o.id===m.answers[q.id])?.label)}</dd></div>`).join('')}</dl></details>
-<p class="trial-edit"><a href="/trial">回答を見直す</a>${m.unknown ? `<span>「わからない」の${esc(m.unknown)}項目は候補から除外しています。</span>` : ''}</p>
+<dl>${m.questions.map(q=>`<div><dt>${esc(q.field)}</dt><dd>${esc(m.options.find(o=>o.id===m.answers[q.id])?.label)}</dd></div>`).join('')}</dl></details>
+<p class="trial-edit"><a href="/trial">回答を見直す</a></p>
 </section>
 <aside>
-<section class="trial-panel">${m.signedIn?'<h2>管理画面で施策を確認</h2><p>既存の企業の回答は上書きしません。</p><a class="trial-button" href="/dashboard">管理画面に戻る</a>':m.open ? `<h2>回答を引き継いで<br>詳しい施策診断へ</h2>
-<p>${preview?'今回の回答を引き継いで、':'企業登録すると、今回の回答をアカウントに保存し、'}${scope}の施策診断に進めます。</p>
-<a class="trial-button" href="/signup?from=trial">回答を引き継いで企業登録</a>
-<p>${preview?'架空の企業情報で、メール確認から登録まで試せます。':'次の画面で会社のメールアドレスとパスワードを入力します。'}</p>` : `<h2>診断後のご相談</h2>${support}`}</section>
-<div class="trial-storage"><p>${preview?'体験版です。回答はこの画面を再読み込みすると消えます。':'回答は診断から7日間、同じブラウザでのみ再開できます。'}</p>
+<section class="trial-panel">${m.signedIn?'<h2>管理画面で施策を確認</h2><p>既存の企業の回答は上書きしません。</p><a class="trial-button" href="/dashboard">管理画面に戻る</a>':m.open ? `<h2>無料登録して<br>改善施策を見る</h2>
+<p>登録後に得られるもの</p>
+<ul class="trial-value"><li>優先施策の順位と具体策（現状／根拠／まずやること／判定基準／担当・費用）</li>
+<li>週次測定での言及・引用の変化（非指名18問＋指名2問）</li>
+<li>GA4設定込み（貴社はアクセス許可のみ）</li></ul>
+<a class="trial-button" href="/signup?from=trial">無料登録して改善施策を見る</a>
+${assurance}
+<p>${preview?'架空の企業情報で、メール確認から登録まで試せます。登録は約1分。回答は引き継がれます。':'登録は約1分。回答は引き継がれます。次の画面で会社のメールアドレスとパスワードを入力します。'}</p>` : `<h2>診断後のご相談</h2>${support}`}</section>
+<div class="trial-storage"><p>${preview?'体験版です。回答はこのブラウザ内に保持され、再読み込みしても消えません。':'回答は診断から7日間、同じブラウザでのみ再開できます。'}</p>
 <details><summary>一時保存した回答を削除する</summary>
 <p>削除すると、この診断結果には戻れません。</p>
-<form method="post" action="/trial/reset"><input type="hidden" name="stamp" value="${esc(m.stamp)}"><button class="sub">回答と結果を削除する</button></form></details></div>
-</aside></div><p class="trial-method">${method}</p>${fees}`);
+<form method="post" action="/trial/reset" data-confirm="回答と結果を削除しますか？"><input type="hidden" name="stamp" value="${esc(m.stamp)}"><button class="sub">回答と結果を削除する</button></form></details></div>
+</aside></div><p class="trial-method">${method}</p>${operator}${fees}`);
 }
-
 return {trialLanding,trialForm,trialResult};
 }
 function enrollmentViews(esc,domainGuide,preview=false){
@@ -915,7 +969,9 @@ function changeMarket(core,model,input,actor,now,newId){
    if(!Object.hasOwn(core.statuses,input.status)||!Object.hasOwn(core.priorities,input.priority))error('実施状況と優先度を選択してください');
    const note=field('note',400,true);
    if(['paused','na'].includes(input.status)&&!note)error('休止または対象外の理由を入力してください');
-   model.answers[key]={note,status:input.status,priority:Number(input.priority),by:actor,at:now};
+   const sub=d.sub?String(input.sub||'unknown'):'';
+   if(d.sub&&!['yes','part','no','unknown'].includes(sub))error('副問への回答を選択してください');
+   model.answers[key]={note,status:input.status,priority:Number(input.priority),...(d.sub?{sub}:{}),by:actor,at:now};
  }else if(op==='propose'){
    check(model.ops);
    requireState(!open&&core.canPlan(entry.status));
@@ -985,10 +1041,11 @@ function mountMarket(core,transition,review){
  const text=(name,label,v,n=120)=>`<label>${e(label)}<input name="${name}" maxlength="${n}" required value="${e(v)}"></label>`;
  const area=(name,label,v,n=600,rows=3)=>`<label>${e(label)}<textarea name="${name}" maxlength="${n}" rows="${rows}" required>${e(v)}</textarea></label>`;
  const select=(name,label,opts,val)=>`<label>${e(label)}<select required name="${name}">${opt(opts,val)}</select></label>`;
- const batch=(d)=>[d.id,d.group,d.name,d.question,d.task].join(' ').normalize('NFKC').toLowerCase();
+ const batch=(d)=>[d.id,d.group,d.name,d.question,d.sub,d.task].join(' ').normalize('NFKC').toLowerCase();
+ const weight=d=>({none:40,weak:25,paused:20,unknown:10}[status(d.id)]||0)+({no:15,part:8}[model.answers[d.id]?.sub]||0)+(5-priority(d))*2;
  function rows(){
   return core.items.filter(d=>matches(d.id,scope)&&(!group||d.group===group)&&batch(d).includes(term.normalize('NFKC').toLowerCase().trim()))
-  .sort((a,b)=>priority(a)-priority(b));
+  .sort((a,b)=>weight(b)-weight(a)||priority(a)-priority(b));
  }
  const score=(d)=>`<small class="mk-prio">${core.priorities[priority(d)]}</small>`;
  function list(){
@@ -996,7 +1053,7 @@ function mountMarket(core,transition,review){
   return `<div class="mk-count">${ds.length}件　優先順</div>`+ds.map(d=>`<button type="button" data-pick="${d.id}" aria-pressed="${key===d.id}"><span><small>${e(d.group)}</small><b>${e(d.name)}</b></span><span class="mk-label ${open(current(d.id))?'on':status(d.id)}">${label(current(d.id),d.id)}</span></button>`).join('')+(!ds.length?'<p>該当する施策はありません。分類や状態を変えてください。</p>':'');
  }
  function queue(){
-  let needs=core.items.filter(d=>core.canPlan(status(d.id))&&!open(current(d.id))).sort((a,b)=>priority(a)-priority(b));
+  let needs=core.items.filter(d=>core.canPlan(status(d.id))&&!open(current(d.id))).sort((a,b)=>weight(b)-weight(a));
   const head=needs.length?'着手候補':'先に確認したい施策';
   if(!needs.length)needs=['definition','measure','lp','search','partner'].map(core.item).filter(d=>status(d.id)==='unknown');
   return needs.length?`<div class="mk-quick"><strong>${head}</strong>${needs.slice(0,5).map(d=>`<button type="button" data-quick="${d.id}">${e(d.name)}</button>`).join('')}</div>`:'';
@@ -1014,9 +1071,10 @@ function mountMarket(core,transition,review){
  }
  function detail(d){
   const a=model.answers[key]||{},c=current(key),s=status(key),basis=model.chaty?core.evidence[key]:null;
-  const initialDraft=core.draft(d,model.company,model.chaty);
+  const initialDraft=core.draft(d,model.company,model.chaty,a.sub||'');
   const assess=`<form>
     <div class="mk-pair">${select('status','実施状況',core.statuses,s)}${select('priority','優先度の仮案',core.priorities,priority(d))}</div>
+    ${d.sub?`<fieldset class="mk-sub"><legend>副問：${e(d.sub)}</legend>${[['yes','はい'],['part','一部'],['no','いいえ'],['unknown','わからない']].map(([v,l])=>`<label><input type="radio" name="sub" value="${v}"${(a.sub||'unknown')===v?' checked':''}>${l}</label>`).join('')}</fieldset>`:''}
     <label>確認したこと・判断の根拠<input name="note" maxlength="400" value="${e(a.note)}" placeholder="休止中・対象外は理由も入力"></label>
     <div class="mk-buttons">${submit('assess','状況を記録','alt')}${s==='unknown'?button('absent',demo?'未実施として試す':'未実施と確認'):''}</div>
     </form>`;
@@ -1024,10 +1082,17 @@ function mountMarket(core,transition,review){
   const canCreate=core.canPlan(s)&&!open(c);
   const banner=`<div class="mk-eyebrow">${e(d.group)} ${score(d)}</div><h2>${e(d.name)}</h2>
     <p class="mk-ask">${e(d.question)}</p>
+    ${d.sub&&!(model.canEdit||model.ops)?`<p class="mk-hint">副問：${e(d.sub)}（回答：${{yes:'はい',part:'一部',no:'いいえ'}[a.sub]||'未確認'}）</p>`:''}
     ${key==='ai_search'?`<p class="mk-hint">回答内の引用調査と、AIサービスからのアクセスは別に記録します。計測開始後は承認した記事の公開URLで流入を確認できます。${!demo&&!model.ops?'<a href="/company/results#ai-search">AI検索の流入と成果を見る</a>':''}</p>`:''}
     ${basis?`<p class="mk-hint">${e(basis)}</p>`:''}
     ${(model.canEdit||model.ops)&&!open(c)?assess:`<p>${core.statuses[s]}　${e(a.note)}</p>`}
-    <div class="mk-brief"><b>${core.stages[s]}</b><p>${e(d.task)}</p></div>`;
+    <div class="mk-card"><h3>施策カード</h3><dl>
+    <div><dt>現状</dt><dd>${core.statuses[s]}${a.sub?`（副問：${{yes:'はい',part:'一部',no:'いいえ'}[a.sub]||'未確認'}）`:''}</dd></div>
+    <div><dt>根拠</dt><dd>${e(a.note||'自己申告に基づく判定です。登録後の確認でサイト内容とAI回答での紹介状況を照合します。')}</dd></div>
+    <div><dt>まずやること</dt><dd>${e(d.task)}${a.sub==='no'?'　副問の不足を先に埋めます。':a.sub==='part'?'　副問の残りの論点を一つずつ確認します。':''}</dd></div>
+    <div><dt>判定基準</dt><dd>${['ai','ai_search','seo','comparison','tech'].includes(key)?'週次測定（非指名18問＋指名2問、4AI×3回）で言及・引用の変化と、AI経由の有効問い合わせを見る。8〜12週の観測で判断する。':d.paid?'有効問い合わせ件数と有効率、媒体費上限の範囲で14日単位に比較する。':'有効問い合わせへの寄与と、対象外の理由の変化で見る。'}</dd></div>
+    <div><dt>担当・費用</dt><dd>${key==='measure'?'GA4設定は弊社が担当し、貴社はアクセス許可のみ。基本は設定込み（初期費用0円）、複雑な場合のみ任意サポート別料金。':'弊社が企画・制作し、貴社の承認後に実行。初期費用0円・成果報酬は有効問い合わせのみ。媒体費は別途合意。'}</dd></div>
+    </dl>${['ai','ai_search'].includes(key)?'<p class="mk-hint">週次測定の型：代表質問を非指名18問＋指名2問に整理し、ChatGPT・Geminiなど4つのAIで各3回、言及・引用・出典URLを記録します。言及→引用→AI経由訪問→有効問い合わせの順に変化を追います。</p>':''}</div>`;
   const propose=()=>{
     const prior=c||initialDraft;
     const choices={'':d.paid||key==='ai_search'?'掲載中の記事を選択':'専用URLを使わない',...Object.fromEntries(model.pages.map(x=>[x.vid,x.title]))};
@@ -1136,7 +1201,7 @@ function mountMarket(core,transition,review){
   if(!t)return '';
   return `<section class="mk-trial" aria-label="お試し診断の引き継ぎ"><strong>${e(t.industryLabel)}　お試し診断の回答を${e(t.answered)}件引き継ぎました</strong>
     ${t.recommendations.length?`<div class="mk-quick">優先候補${t.recommendations.map((r,i)=>`<button type="button" data-quick="${e(r.id)}">${i+1}　${e(r.name)}</button>`).join('')}</div>`:''}
-    <div>${e(t.recommendations.find(r=>r.id===key)?.task||'残りの項目は「要確認」から、わかる範囲で記録してください。')}</div></section>`;
+    <div>${e(t.recommendations.find(r=>r.id===key)?.card?.first||'残りの項目は「要確認」から、わかる範囲で記録してください。')}</div></section>`;
  }
  function draw(focus=false){
   const d=core.item(key);
@@ -1291,21 +1356,28 @@ function preview(){
  const main=document.querySelector('main'), nav=document.querySelector('.nav');
  const email='demo@aoi-sample.example';
  let report=null,selected=null;
+ const store={get(){try{return JSON.parse(sessionStorage.getItem('aio-trial-preview')||'null');}catch{return null;}},
+  set(){try{sessionStorage.setItem('aio-trial-preview',JSON.stringify({report,selected:!!selected}));}catch{}},
+  clear(){try{sessionStorage.removeItem('aio-trial-preview');}catch{}}};
+ const saved=store.get();
+ if(saved?.report){report=saved.report;if(saved.selected)selected=report;}
  function show(markup){
    main.innerHTML=markup;
    nav.innerHTML='<a href="/">トップ</a>'+(report?'<a href="/trial/result">診断結果</a>':'<a href="/trial">お試し診断</a>')+
     '<a href="/ai-sample">AI流入の見本</a><a href="/guide">ご利用の流れ</a><a href="/reset">最初から試す</a>';
-   main.focus({preventScroll:true});
-   window.scrollTo(0,0);
+   const err=main.querySelector?.('[data-trial-error]');
+   if(err){err.focus({preventScroll:true});err.scrollIntoView({block:'center'});}
+   else{main.focus({preventScroll:true});window.scrollTo(0,0);}
  }
- function go(page){
+ function go(page,push=true){
+  if(push&&typeof history!=='undefined'&&history.pushState)history.pushState(null,'','#'+page);
   if(page==='/ai-sample'||page==='/ai-sample/week')return example(page.endsWith('/week')?7:30);
-  if(page==='/reset'){report=selected=null;page='/';}
+  if(page==='/reset'){report=selected=null;store.clear();page='/';}
   if(page==='/')return show(trialLanding(report||trial.model()));
   if(page==='/trial')return show(trialForm(report||trial.model()));
   if(page==='/trial/result')return show(report?trialResult(report):trialForm(trial.model()));
   if(page.startsWith('/signup')){
-    selected=page==='/signup?from=trial'?report:null;
+    selected=page==='/signup?from=trial'?report:null;store.set();
     return show(signupForm('demo',selected,{email}));
   }
   if(page==='/onboarding'){
@@ -1313,21 +1385,41 @@ function preview(){
   }
   if(page.startsWith('/guide')){
     return show(`<section class="card"><h1>ご利用の流れ</h1><ol>
-    <li>業種と7つの取り組みを選んで、優先候補を確認します。</li>
+    <li>7つのAIO項目に答えて、無料でスコアと判定を確認します（業種は任意）。</li>
     <li>確認メールから社名と公式サイトを登録すると、回答が43項目の診断に反映されます。</li>
     <li>AIOが施策を提案し、企業の承認後に実行します。</li></ol>
     <h2>料金</h2><p><strong>初期費用0円・成果報酬制（詳細は相談）</strong></p><p>成果報酬は、合意した条件の適用開始日以降に受け付け、AIOの有効な送客と照合でき、企業が有効と判定した問い合わせが対象です。媒体費は施策ごとに別途合意します。</p>
-    <p>体験版はこの画面内でのみ動作します。再読み込みするとすべての入力が消えます。</p>
+    <p>体験版はこの画面内でのみ動作します。回答はこのブラウザ内に保持され、再読み込みしても消えません。</p>
+    <h2 id="ga4">GA4設定の担当</h2><p>GA4設定は弊社が担当し、貴社はアクセス許可のみです。基本は設定込み（初期費用0円）で、GA4自体が無い・権限が複雑な場合のみ任意サポート別料金です。</p>
     <a href="${report?'/trial/result':'/'}">${report?'結果に戻る':'診断を始める'}</a></section>`);
+    if(page.includes('#fees'))document.querySelector?.('#fees')?.scrollIntoView({block:'start'});
+    return;
   }
+  const info={'/support':['サポート窓口','体験版では実際の問い合わせ送信は行いません。本番ではここから運営に相談できます。'],
+   '/login':['ログイン','体験版ではログインは不要です。診断結果はこのブラウザ内に保持されています。'],
+   '/privacy':['プライバシーポリシー','体験版の回答はこのブラウザ内だけに保持され、外部送信されません。本番の取り扱いは登録前に掲載します。'],
+   '/terms':['利用規約','体験版は確認用です。正式な提供条件・運営者情報は本番登録前に掲載します。'],
+   '/dashboard':['管理画面','体験版では企業登録の体験を終えると施策診断画面に進めます。'],
+   '/password/forgot':['パスワードの再設定','体験版ではパスワードは使っていません。']}[page];
+  if(info)return show(`<section class="card"><h1>${info[0]}</h1><p>${info[1]}</p><p><a href="${report?'/trial/result':'/'}">${report?'診断結果に戻る':'診断を始める'}</a></p></section>`);
+  return show(`<section class="card"><h1>このページは体験版では開けません</h1><p>リンク先が見つかりませんでした。診断に戻って続けてください。</p><p><a href="${report?'/trial/result':'/'}">${report?'診断結果に戻る':'診断を始める'}</a></p></section>`);
  }
  document.addEventListener('click',event=>{
    const a=event.target.closest('a[href]');
    if(!a||!a.getAttribute('href').startsWith('/'))return;
    event.preventDefault();go(a.getAttribute('href'));
  });
+ document.addEventListener('change',event=>{
+   if(event.target?.name==='industry'&&event.target.closest?.('form')?.getAttribute('action')==='/trial'){
+     const form=event.target.closest('form');
+     const body=Object.fromEntries(new FormData(form));
+     if(form.getAttribute('method')==='post')show(trialForm({...trial.model(body),hasTrial:!!report}));
+   }
+ });
  document.addEventListener('submit',event=>{
    if(event.defaultPrevented)return;
+   const confirmText=event.target.getAttribute?.('data-confirm');
+   if(confirmText&&typeof window!=='undefined'&&window.confirm&&!window.confirm(confirmText))return;
    event.preventDefault();
    const form=event.target,body=Object.fromEntries(new FormData(form));
    switch(form.getAttribute('action')){
@@ -1338,7 +1430,7 @@ function preview(){
      }
      const m=trial.model(body,true);
      if(m.error)return show(trialForm({...m,hasTrial:!!report}));
-     report={...m,hasTrial:true,stamp:'demo'};
+     report={...m,hasTrial:true,stamp:'demo'};store.set();
      return go('/trial/result');
     case '/trial/reset':return go('/reset');
     case '/signup':return show(checkMail(email,selected));
@@ -1358,6 +1450,7 @@ function preview(){
     }
    }
  });
- go('/');
+ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'/',false));
+ go((typeof location!=='undefined'&&location.hash?location.hash.slice(1):'/')||'/',false);
 }
 preview();</script></body></html>
