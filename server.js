@@ -10,9 +10,6 @@ function safeEqual(a,b){const ba=Buffer.from(String(a));const bb=Buffer.from(Str
 const server=http.createServer((req,res)=>{
 res.setHeader('X-Robots-Tag','noindex, nofollow');
 res.setHeader('Cache-Control','no-store');
-res.setHeader('Access-Control-Allow-Origin','*');
-res.setHeader('Access-Control-Allow-Headers','Authorization');
-if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
 if(!user||!pass){res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Authentication is not configured.');}
 const header=req.headers.authorization||'';
 const parts=header.split(' ');
