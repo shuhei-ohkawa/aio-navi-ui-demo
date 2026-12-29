@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fg6BGvO3JfHCVAVYszZbD9ftf5w0TCFhahHLbxm/IYA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AIO｜企業別の商談デモ</title><style>*{box-sizing:border-box}
+:root{--ink:#123848;--sea:#00685e;--line:#d5e1e3;--sub:#526977;--mist:#f1f6f6}
+[hidden],.paper{display:none!important}
+body{margin:0;color:var(--ink);background:var(--mist);font:15px/1.7 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong,button,summary{font-weight:700}h1,h2,h3{line-height:1.45}
+h1{font-size:clamp(24px,3.2vw,34px)}h2{font-size:21px}h3{font-size:17px}
+p{margin-block:10px}small,.note,.sector,footer{font-size:13px;color:var(--sub)}small{display:block;font-weight:450}
+button,input,textarea,select{font:inherit;color:inherit;line-height:1.5;border:1px solid #bdced2;border-radius:8px;background:white;max-width:100%}
+button{cursor:pointer;font-size:14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:41px;padding:9px 16px;transition:background .12s,color .12s}
+button:disabled{cursor:default;opacity:.55}button svg{flex:none}
+button:focus-visible,summary:focus-visible,select:focus,input:focus,textarea:focus{outline:3px solid #3aa89d;outline-offset:2px}
+button:hover:not(:disabled){background:#e8f6f4;color:var(--sea)}
+label{display:block;margin-top:15px;font-weight:650;font-size:14px}label>small{display:inline;margin-left:6px;font-size:12px}
+input,select,textarea{min-width:0;padding:10px 12px;font-weight:450;font-size:15px}
+label :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin-top:5px}
+textarea{resize:vertical;line-height:1.7}input::placeholder,textarea::placeholder{color:#6d808a}
+.check{display:flex;align-items:flex-start;gap:8px;font-weight:500}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--sea);flex:none;margin:3px 0 0}
+summary{cursor:pointer;color:var(--sea)}details{margin-top:20px}
+.wrap{max-width:1140px;width:calc(100% - 80px);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,.logo,.company,.row,.sample,.pick,.mark,.reader strong,nav,.tools{display:flex;align-items:center}
+header .wrap{min-height:68px;gap:17px}
+.logo{font:800 29px/1 Avenir,Arial,sans-serif;letter-spacing:-1px;gap:6px}
+.headlabel{border-left:1px solid #577782;padding-left:16px;font-size:14px}
+.offline{margin-left:auto;color:#caebe8;font-size:12px}.offline:before{content:'';display:inline-block;background:#65d9c1;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.exit{color:white;background:transparent;border-color:#73939c;min-height:36px;padding:7px 13px}
+main.wrap{max-width:1070px}
+.intro{margin:clamp(25px,5vh,56px) 0 25px}
+.intro p,.examples>p{color:var(--sub);margin:7px 0}
+.start,.grid{display:grid;align-items:start;gap:24px;grid-template-columns:minmax(0,1.7fr) minmax(315px,1fr)}
+.start{grid-template-columns:1.08fr 1fr;align-items:stretch;gap:0;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 36px #0b314208}
+.grid>*{min-width:0}.grid aside{display:grid;gap:16px}
+.white,.navy,.examples{background:white;border:1px solid var(--line);padding:25px 27px;border-radius:14px}
+.start>*{padding:clamp(26px,3vw,39px);border:0;border-radius:0}
+.examples{background:#e5eeef;border-left:1px solid var(--line)}
+.examples>p{margin-bottom:17px;font-size:14px}
+.sample,.pick{width:100%;text-align:left;background:none;border:0;justify-content:flex-start;padding:15px 4px;gap:15px;border-top:1px solid #c8d7da;border-radius:0}
+.sample:last-child,.pick:last-child{border-bottom:1px solid #c8d7da}
+.sample:hover:not(:disabled){background:#f7fafa}
+.sample>svg,.pick>svg{margin-left:auto;color:var(--sea)}
+.sample strong{font-size:17px}.mark{justify-content:center;flex:none;background:white;width:51px;height:51px;border-radius:14px;color:var(--brand);box-shadow:0 2px 5px #102e4009}
+.sample small,.pick small{font-size:12px;margin-bottom:2px}
+.pick{padding-block:12px;gap:7px}
+.go,.light{background:var(--sea);color:white;border-color:transparent;font-size:15px;min-height:46px}
+.go:hover:not(:disabled){background:#004d48;color:white}
+.wide{width:100%;margin-top:18px;min-height:48px}
+.light{background:#a4efde;color:#113b46}
+.quiet{color:#075f58;font-size:13px;padding:8px 12px}
+form>.note{margin:12px 0 0}
+footer.wrap{font-size:12px;text-align:center;padding:25px 0 34px}
+.company{gap:15px;padding:26px 0}
+.company h1{font-size:25px}.tools{gap:8px;margin-left:auto;flex-wrap:wrap;flex:none}
+nav{margin-bottom:22px;gap:2px}
+nav button{flex:1;min-height:50px;background:#e4edef;color:#355362;border:0;border-radius:0}
+nav button:first-child{border-radius:10px 0 0 10px}nav button:last-child{border-radius:0 10px 10px 0}
+nav button[aria-current]{background:var(--ink);color:white}
+nav i{border-radius:50%;font:600 13px/24px system-ui;width:24px;background:#fff;color:var(--ink)}
+nav button[aria-current] i{background:#a4efde}
+.row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.title{margin:17px 0 19px}.counter{font-weight:650;color:var(--sea)}
+.filters{margin:16px 0 10px}.filters select{max-width:100%;font-size:14px}
+.navy{color:#fff;background:var(--ink);border-color:var(--ink)}.navy small{color:#abebe1}
+.navy h2,.reader h3,.white small+h2,.white p+h3{margin-top:10px}
+.navy p:last-child,.white p:last-child{margin-bottom:0}
+.measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,33%);gap:15px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.measure p{margin:0}.measure select{font-size:13px;padding-inline:7px}
+.measure small{margin-top:3px;font-size:12px}
+[role=alert],.warn{padding:14px 20px;border-left:4px solid #b47616;background:#fff1cd;color:#6a4001;margin:12px 0}
+.copy{white-space:pre-wrap}
+dl>div,.bars{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dd{margin:0;font-weight:700}
+.reader strong{gap:8px}.reader .mark{width:36px;height:36px;box-shadow:none}.reader .go{background:var(--brand)}
+.cover{background:var(--brand);padding:34px 28px;margin:18px 0 24px;border-radius:10px;color:white}
+.cover h2{max-width:19em;font-size:clamp(23px,2.6vw,32px);margin-top:12px}.cover small{color:white}
+.reader p{font-size:16px;line-height:2;margin-bottom:23px}
+.money h2{font-size:34px;color:#acf8e8}.white+.white{margin-top:16px}
+.bars{gap:15px}.bars>span{width:169px}.bars>div{flex:1;height:10px;background:var(--mist);border-radius:2px;overflow:hidden}
+.bars i{display:block;background:#087b71;height:100%;min-width:2px}
+.bars.ga i{background:#c77c25}.bars b,.bars strong{min-width:42px;text-align:right}
+@media(max-width:940px){.wrap{width:calc(100% - 38px)}.start>*{padding:25px}.grid{gap:14px}.white,.navy{padding:21px}.measure{gap:10px}}
+@media(max-width:785px){
+ .start,.grid{grid-template-columns:minmax(0,1fr)}.examples{border-left:0;border-top:1px solid var(--line)}
+ .company{flex-wrap:wrap;gap:9px;padding:15px 0}.company>div:first-of-type{width:calc(100% - 62px)}
+ .company h1{font-size:21px}.tools{margin-left:0}.tools button{min-height:35px;padding-block:5px}
+ nav button{flex-direction:column;font-size:12px;gap:4px;padding:9px 1px}
+ nav i{font-size:12px;line-height:21px;width:21px}
+ .intro{margin:20px 0}.intro p{font-size:14px}.sector{font-size:12px}
+ .wrap{width:calc(100% - 28px)}header .wrap{gap:10px;min-height:56px}.headlabel{font-size:12px;padding-left:9px}
+ .exit{margin-left:auto;font-size:12px;padding-inline:10px}header:has(.exit) .offline{display:none}
+ .logo{font-size:23px}.logo svg{width:25px}.start>*,.white,.navy{padding:18px}
+ h2{font-size:18px}.measure select,.filters select,input,select,textarea{font-size:16px}.measure{grid-template-columns:1fr}
+ .bars{gap:7px;font-size:13px}.bars>span{width:137px}.bars strong{min-width:29px}.copy{font-size:14px}
+ .sample{padding:13px 0}.reader p{font-size:15px}.cover{padding:23px 18px}.row.title button{margin-block:4px}
+}
+@media print{
+ body{background:white;color:#102f42;font-size:10.5pt}
+ #sales:has(.paper)>:not(.paper){display:none!important}.paper{display:block!important;max-width:100%;padding:6mm}
+ .paper .logo{display:inline-flex;font-size:19px}.paper h1{font-size:20pt;margin:12pt 0}
+ .paper h2{font-size:14pt;margin-top:14pt}.paper h3{margin-top:12pt}
+ .paper p{break-inside:auto}button,nav{display:none!important}
+}
+</style></head>
+<body><div id="sales"><noscript>このファイルをChromeまたはSafariで開き、JavaScriptを有効にしてください。</noscript></div>
+<script>'use strict';
+const core=(function marketing({kit={},evidence={},road=""}={}){
+ const statuses={unknown:'要確認',none:'未実施',weak:'実施中・改善余地あり',live:'実施中',paused:'休止中',na:'対象外'};
+ const phases={pending:'企業の承認待ち',returned:'差し戻し',approved:'承認済み',active:'計測中',closed:'終了・振り返り',cancelled:'承認取消'};
+ const costs={none:'媒体費なし',company:'掲載企業負担',aio:'AIO負担',split:'双方で分担'};
+ const priorities={1:'先に整える',2:'最初に検証',3:'次の候補',4:'条件が揃ってから'};
+ const groups={
+ '顧客理解・計測':[
+ ['persona','顧客・商談分析','直近の受注と失注で、業種や相談理由を比べていますか','受注・失注各5件を匿名で分類し、優先する業種と相談内容を一つ決める',1],
+ ['definition','有効問い合わせの基準','営業・既存顧客のサポート・重複を区別していますか','相談例を有効・保留・対象外に分け、担当者と判定期限を決める',1],
+ ['measure','流入から受付までの計測','流入元から受付番号と企業の判定まで追えますか','専用URLを発行し、テスト受付の照合、再送時の重複除外、対象外への訂正を確認する',1],
+ ['research','顧客・競合ヒアリング','導入しなかった理由や、比較された選択肢がわかりますか','比較時の質問を整理し、既存手段で足りる条件と自社が必要になる条件をまとめる',2]],
+ 'Web広告｜検索':[
+ ['search','Google検索広告・一般語','サービス名を知らない層向けに課題語で配信していますか','導入を検討する検索語を2群に分け、広告文と遷移先をそれぞれ用意する',2,'search'],
+ ['brand','Google検索広告・指名語','指名検索で新規顧客と既存利用者を区別できますか','ログイン・サポート検索を分け、自然検索と重なる問い合わせを調べる',4,'search'],
+ ['yahoo','Yahoo!検索広告','Google以外の検索広告で見込み客の質を比べましたか','比較・導入意向の高い語に限定し、媒体ごとの有効率を比較する',3,'search'],
+ ['bing','Microsoft検索広告','業務用PCからの法人相談を検証しましたか','法人の比較語に絞った広告案を作り、法人相談比率と費用を評価する',4,'search']],
+ 'Web広告｜SNS・動画・表示':[
+ ['meta','Instagram・Facebook広告','事業責任者に向けた課題別の素材を試しましたか','困りごとを示す図と、導入後の運用を示す図を用意し、同じ遷移先で反応を比べる',3,'social'],
+ ['line','LINE広告','消費者と法人の運用担当者を区別して訴求していますか','業種と役割を明示した訴求で、法人の相談につながるか試す',4,'social'],
+ ['video','YouTube動画広告','短い実演で導入方法を説明していますか','最初に悩みを示し、実演と相談先を含む短尺動画を制作する',4,'display'],
+ ['social','X・TikTok広告','対象業界で利用が多いSNSを特定していますか','対象企業が利用する媒体を一つ選び、実務の困りごとを起点に広告を作る',4,'social'],
+ ['display','ディスプレイ広告','掲載面ごとの相談の質を確認しましたか','関係する業務テーマに絞り、掲載先ごとに対象外の比率を記録する',4,'display'],
+ ['retarget','再訪促進広告','同意済みの訪問者が十分いて、受付済みの人を除外できますか','対象人数、同意、除外、頻度を確認してから再訪用の事例広告を作る',4,'display']],
+ '自然検索・AI検索':[
+ ['seo','課題別のSEO記事','顧客が商談前に調べる質問に答える記事が公開されていますか','営業で聞かれる疑問に具体的な手順と確認表で答え、相談窓口へつなぐ',2],
+ ['comparison','比較・選び方の記事','既存のやり方と導入後の違いを判断できる資料はありますか','選択肢ごとに必要な設定、費用確認項目、向かないケースを同じ基準で比較する',2],
+ ['ai','AI検索での候補・引用調査','同じ質問で自社が紹介された回数と出典を確認していますか','代表質問ごとに回答と参照先を記録し、不足する一次情報を補う',3],
+ ['ai_search','AI検索からの流入','ChatGPTやGeminiなどの回答から、記事を経て有効な問い合わせにつながっていますか？','商談でよく出る質問に自社の根拠と具体例で答え、相談先を明示する。公開後はAIサービス別に流入、記事閲覧、有効問い合わせを追う',2],
+ ['tech','検索登録・サイト構造','検索対象ページと未登録・重複の理由を把握していますか','公開URL、正規URL、内部リンク、サイトマップ、検索登録状況を照合する',2],
+ ['local','地域検索・店舗情報','地域名で探す来店型の顧客がいますか','対象商圏がある場合に店舗情報を整え、来店予約の経路を識別する',4]],
+ 'SNS・広報':[
+ ['organic','SNSの通常投稿','見込み客の業務に役立つ投稿を継続していますか','1つの相談事例を、失敗例・設定例・確認表の3投稿に分ける',3],
+ ['howto','使い方動画・製品デモ','導入前に操作の流れを短時間で確認できますか','架空の注文を使い、操作前後で何が変わるかを実演する',3],
+ ['pr','ニュース・広報','新機能や調査結果を業界メディアへ発信していますか','ニュースの根拠と公開許諾を確認し、実務への影響を説明する発表文を作る',3],
+ ['community','業界コミュニティ','対象業種で相談が集まる場に参加していますか','主催者に掲載条件を確認し、実務の質問に答える勉強会を設計する',4]],
+ '比較・紹介・提携':[
+ ['directory','比較サイト・業界媒体','掲載条件、費用、獲得後の有効率を把握していますか','導入対象と向かないケースを明記した掲載原稿を作り、媒体別URLを割り当てる',3],
+ ['referral','顧客紹介','満足度の高い利用企業から紹介を受ける仕組みはありますか','紹介文と対象企業の条件を用意し、紹介元ごとに相談を記録する',3],
+ ['partner','販売代理店・制作会社との提携','対象企業と接点のあるパートナーに紹介を依頼していますか','既存サービスと競合しない紹介条件と提携説明資料を用意する',2],
+ ['affiliate','成果報酬型の媒体提携','外部媒体の掲載内容と二重請求を確認できますか','掲載可否・除外条件・重複判定の責任者を決めて1媒体で試す',4,'partner'],
+ ['events','展示会・業界イベント','名刺交換後に有効相談まで追っていますか','デモ、相談予約枠、会場別QR、事後フォローの文面を準備する',4]],
+ '相談への転換':[
+ ['lp','課題別ランディングページ','課題ごとに広告と行き先の内容が一致していますか','対象者、導入の流れ、制約、相談時に必要な情報を1ページにまとめる',1],
+ ['form','相談フォームの改善','入力途中の離脱箇所と営業対象外の割合を確認していますか','必須項目を絞り、新規相談と既存サポートの入口を分け、スマホで完了まで試す',1],
+ ['case','導入事例','企業の判断材料になる、掲載許諾済みの事例がありますか','業種、導入前の作業、導入後の変化、比較期間、制約を取材する',2],
+ ['offer','資料・無料診断','今すぐ相談しない人が持ち帰れる具体的な資料はありますか','自己診断シートを作り、当てはまった課題ごとに相談先を案内する',2],
+ ['booking','デモ・商談予約','相談直後にデモの候補日時を選べますか','相談からデモまでの手順を短くし、予約後のキャンセルや重複を区別する',3]],
+ '育成・再接触':[
+ ['webinar','共催ウェビナー','対象企業と接点のある共催先と継続的に開催していますか','1テーマに絞った実演と個別相談会を企画し、参加と有効相談を分ける',3],
+ ['mail','見込み客へのメール配信','配信許諾を確認できる見込み客に案内していますか','検討段階に応じて操作例と比較資料を送り分ける。除外リストと停止手段を確認する',3],
+ ['crm','LINE・CRMによる育成','新規検討者と既存利用者を分けていますか','配信可能な対象を確認し、検討者向けに導入準備と相談の案内を作る',3],
+ ['lost','休眠・失注先への再提案','失注理由ごとに次の提案時期が決まっていますか','連絡可能な先だけを対象に、以前の見送り理由が解消された場合の再提案文を作る',3],
+ ['abm','重点企業への個別提案','業種別に提案したい企業と決裁者の課題を定義していますか','優先する1業種に絞り、企業別の仮説と商談で確認する質問をまとめる',3]],
+ '営業連携・継続改善':[
+ ['follow','初回対応・商談化','問い合わせの担当者と初回対応の期限を決めていますか','受付、担当割り当て、初回対応、判定を記録し、対応漏れを確認する',1],
+ ['analysis','成約・失注の分析','施策別の商談化率と失注理由を集計していますか','有効相談を起点に商談と成約を追い、次に狙う条件を絞る',2],
+ ['retention','利用定着・追加提案','既存顧客の利用状況や追加要望を把握していますか','利用開始時のつまずきを調べて案内を改善する。既存相談は新規成果と分ける',4],
+ ['test','広告とLPの改善実験','変更点を一つに絞って有効問い合わせを比較していますか','同じ条件で訴求を一つだけ変え、受付総数と有効率を併記する',3]]
+ };
+ const subs={
+  seo:'利用者の悩み・目的・利用場面ごとに答えるページがそろっていますか',
+  comparison:'選ぶ基準、費用、流れ、注意点など、比較して決めるための情報がありますか',
+  lp:'入口ページから問い合わせ・予約までの導線と、担当者の専門性が分かりますか',
+  case:'事例に、誰のどんな悩みをどう解決したかと、選ばれた理由が書かれていますか'
+ };
+ const items=Object.entries(groups).flatMap(([group,rows])=>rows.map(([id,name,question,task,priority,paid])=>({group,id,name,question,sub:subs[id]||'',task,priority,paid:paid||''})));
+ const item=id=>items.find(x=>x.id===id);
+ const canPlan=s=>['weak','none','paused'].includes(s);
+ const stages={unknown:'状況を確認',weak:'改善を企画',none:'新規に企画',paused:'休止理由を確認して再設計',live:'経過を確認',na:'今回は見送り'};
+ function draft(def,company,chaty){
+  const problem=chaty?'LINEで購入者へのフォローを始めたいEC・通販担当者':company.name+'を検討する事業者';
+  return {audience:problem,body:(chaty?kit[def.id]:'')||[def.task,'想定する相手　'+problem,'案内先　'+company.name+'の相談窓口','検証する内容　相談理由、対象外の理由、見込み客が次に進めなかった箇所を記録する。'].join('\n'),
+    rule:def.paid?'上限到達時は配信を止める。対象外の検索や反応が続く場合は広告と対象条件を見直す。':'問い合わせを有効・保留・対象外に分け、対象外の理由から改善点を一つ選ぶ。'};
+ }
+ function recommend(stats){
+  if(stats.interrupted)return '連携を確認してください。計測できていない期間の成果は判断できません。';
+  if(stats.pending)return '判定待ちの受付があります。掲載企業の判定後に有効率を確認します。';
+  if(!stats.views)return '計測URLと流入を確認します。閲覧記録がない段階では集客効果は判断できません。';
+  if(!stats.clicks)return '記事からの相談クリックがありません。入口の訴求と相談ボタンを見直します。';
+  if(!stats.arrivals)return '相談先への到達が未確認です。転送IDの引き継ぎと到達通知をチェックします。';
+  if(!stats.receipts)return '到達後の受付がありません。フォームの入力項目と受付通知の両方を確認します。';
+  if(!stats.valid)return '有効な相談はまだありません。対象外の理由と、広告の対象・除外条件を点検します。';
+  return '有効な相談があった経路を残し、次は訴求を一つだけ変えて比較します。';
+ }
+ function performance(c){
+  const tracked=!!(c.dest&&c.started&&c.stats);
+  const paid=c.spent??(c.payer==='none'?0:null);
+  const t=tracked?c.stats:null;
+  const judged=t?t.receipts-t.pending:0;
+  const validRate=judged?Math.round(1000*t.valid/judged)/10:null;
+  const costPerLead=t?.valid&&paid!=null?Math.round(paid/t.valid):null;
+  const remaining=c.budget>0&&paid!=null?c.budget-paid:null;
+  return {tracked,paid,judged,validRate,costPerLead,remaining};
+ }
+ function outcomeRows(model){
+  const feeColumns=!model.ops||model.demo;
+  const rows=[['施策','版','状態','計測先','開始日時（UTC）','終了日時（UTC）','閲覧','クリック','有効送客','受付','保留','対象外','有効','判定済みの有効率（%）','媒体費上限（円）','媒体費実績（円）','有効1件の媒体費（円）',...(feeColumns?['成果報酬対象件数','成果報酬（円）']:[]),'対象外の内訳','データ']];
+  for(const c of model.campaigns){
+   if(!c.started)continue;
+   const p=performance(c),t=p.tracked?c.stats:null;
+   rows.push([item(c.key).name,c.revision,phases[c.phase],c.dest?.title||'専用URLなし',c.started,c.finished,
+     t?.views,t?.clicks,t?.arrivals,t?.receipts,t?.pending,t?t.receipts-t.pending-t.valid:null,t?.valid,p.validRate,
+     c.budget,p.paid,p.costPerLead,...(feeColumns?[c.fee?.count,c.fee?.amount]:[]),
+     (c.reasons||[]).map(r=>r.name+' '+r.count+'件').join('、'),model.demo?'操作デモ・架空の数値':'企業記録']);
+  }
+  return rows;
+ }
+ return {performance,outcomeRows,items,item,statuses,phases,costs,priorities,stages,evidence,road,canPlan,draft,recommend};
+})();
+const profiles=(function salesProfiles(){
+ return [
+  {
+   id:'dev',name:'紺碧システムズ',domain:'konpeki-sys.example',sector:'システム開発・IT',color:'#2755b5',
+   service:'受発注システム開発',audience:'Excelとメールで受注を管理する卸売業の業務責任者',
+   headline:'受注の二重入力を減らすには？',keyword:'受発注システム 開発 相談',
+   text:'注文の受付から出荷まで、同じ商品名や数量を何回入力しているか書き出します。取引先ごとの注文書を並べると、共通化できる項目と個別に残す項目を切り分けられます。',
+   ask:'月間の注文数、いま使っている販売管理ソフト、繁忙期の作業時間',cta:'開発の進め方を相談する',
+   valid:'業務の対象と導入時期が分かる、新規の開発相談',leads:['卸売会社です。月600件の注文を販売管理ソフトに連携したい。来期の導入を検討しています。','現在利用中のシステムにログインできません。','取引先の注文書を読み込めるか知りたい。社内の検討時期は未定です。'],
+   picks:['search','seo','case','partner','form','follow'],status:['none','weak','live','none','weak','live'],stats:[326,81,73,67,4]
+  },
+  {
+   id:'shop',name:'アトリエ凪糸',domain:'nagito-tailor.example',sector:'店舗・来店予約',color:'#8c4a71',
+   service:'オーダースーツの来店予約',audience:'仕事用の一着を初めて仕立てる近隣のお客様',
+   headline:'初めての採寸、何を準備する？',keyword:'オーダースーツ 初回 採寸 予約',
+   text:'よく着るシャツと、気に入っているジャケットを一着選びます。肩や袖のどこが気になるかを伝えると、着る場面に合うシルエットを相談しやすくなります。',
+   ask:'着用予定日、予算、希望の来店日時',cta:'採寸の希望日時を相談する',
+   valid:'初めての来店で、採寸の希望日を含む予約相談',leads:['初めて利用します。来月の式に向けて、次の土曜日に採寸をお願いしたいです。','先月購入したスーツの受取日を変更したいです。','仕事用のスーツを検討しています。予約に必要な時間を教えてください。'],
+   picks:['local','booking','meta','seo','crm','organic'],status:['none','weak','none','none','live','live'],stats:[490,107,92,86,3]
+  },
+  {
+   id:'ec',name:'灯野ロースタリー',domain:'tomoshibino.example',sector:'EC・通販',color:'#985123',
+   service:'コーヒーギフトの法人注文',audience:'取引先への季節の贈り物をまとめて手配する総務担当者',
+   headline:'法人ギフト、発注前に決める3つのこと',keyword:'コーヒー ギフト 法人 まとめて注文',
+   text:'贈り先の数と一箱の予算、届けたい日を決めます。個別配送が必要な場合は、住所の受け渡し方法や配送費を見積もり前に確認しておきましょう。',
+   ask:'箱数、一箱の希望価格、お届けの時期',cta:'ギフトの見積もりを相談する',
+   valid:'新規の法人から箱数と納品時期を指定した見積もり依頼',leads:['初めて注文します。周年記念で80箱、来月末までに納品できるか見積もりをお願いします。','昨日注文した豆の配送先を変更したいです。','取引先に贈りたいので、包装の種類を知りたいです。'],
+   picks:['meta','search','lp','mail','seo','form'],status:['none','weak','none','live','live','weak'],stats:[904,166,143,130,5]
+  },
+  {
+   id:'home',name:'杜ノ間リノベ',domain:'morinoma-home.example',sector:'住宅・リフォーム',color:'#397044',
+   service:'中古マンションのリノベーション',audience:'中古物件の購入と改修を一緒に検討するご家族',
+   headline:'物件を買う前に、間取り変更の制約を確認',keyword:'中古マンション 購入前 リノベ 相談',
+   text:'物件の図面と管理規約を準備し、動かしたい壁と残したい設備を整理します。構造や配管の位置によって変更できる範囲は異なるため、優先順位をつけて相談しましょう。',
+   ask:'対象エリア、床面積、入居希望時期',cta:'間取りの変更を相談する',
+   valid:'対象物件のエリアと改修希望を含む初回の相談',leads:['初めての相談です。横浜市の70㎡の中古物件でキッチンを対面式に変えたいです。','建材の仕入れについて営業のご案内です。','引っ越しを検討しています。間取りはどのくらい自由に変更できますか。'],
+   picks:['seo','case','search','local','referral','booking'],status:['none','weak','none','live','live','weak'],stats:[273,58,50,45,3]
+  },
+  {
+   id:'learn',name:'ミナト学舎',domain:'minato-study.example',sector:'教育・スクール',color:'#12697c',
+   service:'社会人向けの英会話体験レッスン',audience:'海外との会議で英語を使う機会が増えた社会人',
+   headline:'会議で使う英語、体験レッスンで何を試す？',keyword:'ビジネス英会話 体験 会議',
+   text:'自己紹介、進捗の報告、質問への返答から、実際によくある場面を一つ選びます。短い会話を試し、復習に使える時間と無理なく通える曜日を確認しましょう。',
+   ask:'英語を使う場面、学習の目標、希望曜日',cta:'体験レッスンについて相談する',
+   valid:'初めて受講を検討し、目的と体験の希望日を伝えた方からの相談',leads:['初めてです。海外チームとの会議の練習で次の水曜夜に体験したいです。','受講中のクラスを来月から別の曜日に変えたいです。','初心者向けのクラスがあるか教えてください。'],
+   picks:['line','booking','video','crm','referral','lp'],status:['none','weak','none','live','none','live'],stats:[402,99,87,75,4]
+  },
+  {
+   id:'general',name:'アオバ企画室',domain:'aoba-plan.example',sector:'その他・業種を自由入力',color:'#54578a',
+   service:'法人向けの企画支援',audience:'依頼先や費用を比較している新規のお客様',
+   headline:'相談前に揃えておきたい3つの情報',keyword:'相談 見積もり',
+   text:'まず、解決したい課題を一つ選びます。次に、いつまでに何を実現したいかを整理し、依頼する範囲と自分で進める範囲を分けておくと、相談が具体的になります。',
+   ask:'検討の目的、ご予算、希望時期',cta:'条件を相談する',
+   valid:'初回の検討で、具体的な希望と時期が分かる相談',leads:['新規で検討中です。来月の開始に向けて、見積もりと手順を確認したいです。','既存契約の請求先変更をお願いします。','詳しい内容を知りたいです。条件はまだ検討中です。'],
+   picks:['search','seo','form','referral','case','lp'],status:['none','weak','none','live','none','live'],stats:[301,74,63,59,4]
+  }
+ ].map(p=>({...p,picks:[...p.picks,'ai_search'],status:[...p.status,'none']}));
+})();
+const api=(function salesModel(core,change,profiles){
+ function company(input){
+  const preset=profiles.find(p=>p.id===input.sector);
+  const name=String(input.name||'').trim();
+  if(!name||name.length>70)throw Error('会社名を70文字以内で入力してください。');
+  if(!preset)throw Error('業種を選んでください。');
+  const raw=String(input.url||'').trim();
+  let url;
+  try{
+   if(!raw||raw.length>500||/[\s\\]/.test(raw))throw Error();
+   url=new URL(/^[a-z]+:\/\//i.test(raw)?raw:'https://'+raw);
+   if(!['https:','http:'].includes(url.protocol)||url.username||url.password||!url.hostname.includes('.')||!url.hostname.split('.').every(s=>/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(s)))throw Error();
+  }catch{throw Error('公式サイトのURLを確認してください。例　https://shop.example');}
+  const other=String(input.other||'').trim(),product=String(input.product||'').trim();
+  if(other.length>36||product.length>65)throw Error('業種は36文字、商材は65文字以内で入力してください。');
+  const generic=preset.id==='general',sector=generic?(other||'その他'):preset.sector;
+  const service=product||(generic?(other||name)+'のサービス':preset.service);
+  const custom=generic||service!==preset.service;
+  const ex=custom?profiles.find(p=>p.id==='general'):preset;
+  const p={...ex,id:preset.id,name,sector,domain:url.host,color:preset.color,service,
+    picks:[...preset.picks],status:[...preset.status],stats:[...preset.stats],leads:[...ex.leads]};
+  if(custom){
+   p.headline=service+'を検討するときの確認点';
+   p.keyword=service+(service.includes('見積')?' 相談': ' 相談 見積もり');
+   p.audience=service+'の条件や費用を比較しているお客様';
+   p.leads[0]=service+'について初めてご相談します。来月の開始を想定しています。費用と手順を教えてください。';
+   p.leads[2]=service+'の資料を希望します。具体的な時期は未定です。';
+  }
+  return p;
+ }
+ function setup(p,example=false){
+  const state={p,example,answers:{},campaigns:[],rev:0,ops:true,ready:true,canEdit:true,canApprove:true,
+   pages:[{vid:'sample',title:p.headline,url:'/demo/guide'}],key:p.picks[0],rows:[],fee:3000,agreed:false,added:false};
+  if(example)sample(state);
+  return state;
+ }
+ function apply(s,op,fields={},key=s.key){
+  change(core,s,{op,key,id:s.campaigns[0]?.id,rev:s.rev,...fields},'demo',new Date().toISOString(),'sample-'+s.rev);
+ }
+ function assess(s,key,status,assumed=false){
+  const item=core.item(key);
+  if(!item)throw Error('項目を確認してください。');
+  apply(s,'assess',{status,priority:item.priority,note:assumed?'業種別の回答例':'商談中の入力'},key);
+  s.answers[key].example=assumed;
+ }
+ function sample(s){
+  s.p.picks.forEach((k,i)=>{if(!s.answers[k]||s.answers[k].status==='unknown')assess(s,k,s.p.status[i],true);});
+ }
+ function targets(s){
+  const ids=[...new Set([...s.p.picks,...core.items.map(i=>i.id)])];
+  return ids.filter(id=>core.canPlan(s.answers[id]?.status)).map(core.item);
+ }
+ function draft(s,key){
+  const p=s.p,item=core.item(key);
+  const type=item.paid==='search'?'検索語案　'+(key==='brand'?p.name+' '+p.service:p.keyword):
+    item.paid?'配信先の仮説　'+p.audience:
+    key==='local'?'店舗情報の案内文　アクセスと予約方法を先に表示します。':
+    key==='ai_search'?'AI検索からの流入を目指す記事案　'+p.service+'の選び方を質問形式で説明します。自社の事例・根拠を確認して掲載し、回答内での引用と実際の流入を別々に測定します。':
+    key==='seo'?'想定する検索語　'+p.keyword:
+    ['partner','referral','mail','crm','lost','abm'].includes(key)?'紹介文案　'+p.service+'についてお困りの方へ。':'取り組み　'+item.task;
+  return {audience:p.audience,body:[type,p.headline,p.text,p.ask+'を整理して、'+p.name+'へご相談ください。'].join('\n\n'),
+   rule:core.draft(item,p,false).rule,period:'14日間',dest:'sample',payer:item.paid?'company':'none',budget:item.paid?30000:0,share:item.paid?15000:0};
+ }
+ function propose(s,fields){
+  const unit=String(fields.fee??'');
+  if(!/^\d{1,8}$/.test(unit))throw Error('仮単価は0〜99,999,999円の整数で入力してください。');
+  if(!String(fields.criteria||'').trim()||fields.criteria.length>320)throw Error('有効とする条件を入力してください。');
+  apply(s,'propose',{audience:fields.audience,body:fields.body,rule:fields.rule,period:'14日間',dest:'sample',payer:fields.payer,
+    share:fields.share,budget:fields.payer==='none'?0:fields.budget});
+  s.fee=Number(unit);s.criteria=fields.criteria.trim();s.agreed=false;
+ }
+ function approve(s,consent,price){
+  if(!price)throw Error('仮単価と対象条件への同意を確認してください。');
+  apply(s,'approve',{agree:consent?'1':'0'});
+  s.agreed=true;
+ }
+ function start(s){
+  if(!s.agreed)throw Error('仮単価の確認が必要です。');
+  apply(s,'start');
+  const c=s.campaigns[0];
+  apply(s,'report',{spent:Math.floor(c.budget*72/100),note:'14日間の架空の実績'});
+  s.rows=s.p.leads.map((text,i)=>({text,status:['valid','invalid','pending'][i]}));
+ }
+ function add(s){
+  if(s.campaigns[0]?.phase!=='active'||s.added)return false;
+  s.rows.push({text:s.p.service+'のページから届いたテスト相談。内容を確認して判定してください。',status:'pending'});
+  s.added=true;return true;
+ }
+ function decide(s,index,status){
+  if(!Number.isInteger(index)||!s.rows[index]||!['pending','valid','invalid'].includes(status))throw Error('判定内容を確認してください。');
+  s.rows[index].status=status;
+ }
+ function totals(s){
+  const c=s.campaigns[0];
+  if(c?.phase!=='active')return null;
+  const [views,clicks,arrivals,sessions,events]=s.p.stats;
+  const n=Number(s.added);
+  const stats={views:views+n,clicks:clicks+n,arrivals:arrivals+n,receipts:s.rows.length,valid:s.rows.filter(r=>r.status==='valid').length,pending:s.rows.filter(r=>r.status==='pending').length};
+  const fee=s.agreed?stats.valid*s.fee:0;
+  const companyCost=c.payer==='company'?c.spent:c.payer==='split'?Number(BigInt(c.spent)*BigInt(c.share)/BigInt(c.budget)):0;
+  return {...stats,...core.performance({...c,stats}),sessions:sessions+n,events:events+n,companyCost,fee,
+    total:companyCost+fee,next:core.recommend(stats)};
+ }
+ return {company,setup,sample,assess,targets,draft,propose,apply,approve,start,add,decide,totals};
+})(core,function changeMarket(core,model,input,actor,now,newId){
+ const {op,key}=input,d=core.item(key);
+ const error=(s,status=400)=>{const err=Error(s);err.status=status;throw err;};
+ const field=(k,n,optional=false)=>{
+   const v=String(input[k]??'').trim();
+   if((!optional&&!v)||v.length>n)error('未入力か文字数の上限を超えた項目があります');
+   return v;
+ };
+ const amount=k=>{
+   const s=String(input[k]??'');
+   if(!/^\d{1,11}$/.test(s))error('費用は0以上の整数で入力してください');
+   return Number(s);
+ };
+ if(!d)error('この施策は登録されていません');
+ if(String(input.rev)!==String(model.rev))error('別の操作で更新されました。再読み込みしてからやり直してください',409);
+ const check=condition=>{if(!condition)error('この操作を行う権限がありません',403);};
+ const requireState=condition=>{if(!condition)error('施策の状態が変わっています。最新の情報で確認してください',409);};
+ const entry=model.answers[key]||{status:'unknown',priority:d.priority};
+ const campaign=model.campaigns.find(c=>c.key===key);
+ const open=campaign&&['pending','approved','active'].includes(campaign.phase);
+ if(op==='batch'){
+   check(model.canEdit||model.ops);
+   const ids=String(input.ids||'').split(',');
+   const reason=field('note',400);
+   const selected=ids.map(core.item);
+   if(!['none','live','na'].includes(input.status)||new Set(ids).size!==ids.length||!ids.includes(key)||selected.some(i=>!i||i.group!==d.group))error('同じ分野で確認済みの項目を選んでください');
+   requireState(selected.every(i=>(model.answers[i.id]?.status||'unknown')==='unknown'&&!model.campaigns.some(c=>c.key===i.id&&['pending','approved','active'].includes(c.phase))));
+   for(const i of selected)model.answers[i.id]={note:reason,status:input.status,priority:model.answers[i.id]?.priority||i.priority,by:actor,at:now};
+ }else if(op==='assess'){
+   check(model.canEdit||model.ops);
+   requireState(!open);
+   if(!Object.hasOwn(core.statuses,input.status)||!Object.hasOwn(core.priorities,input.priority))error('実施状況と優先度を選択してください');
+   const note=field('note',400,true);
+   if(['paused','na'].includes(input.status)&&!note)error('休止または対象外の理由を入力してください');
+   model.answers[key]={note,status:input.status,priority:Number(input.priority),by:actor,at:now};
+ }else if(op==='propose'){
+   check(model.ops);
+   requireState(!open&&core.canPlan(entry.status));
+   const payer=field('payer',10);
+   const budget=amount('budget');
+   const share=payer==='split'?amount('share'):payer==='company'?budget:0;
+   if(!Object.hasOwn(core.costs,payer)||(!budget)!==(payer==='none')||d.paid&&!budget||payer==='split'&&(!share||share>=budget))error('負担者・総額・分担額を確認してください。有料施策は上限の合意が必要です');
+   const dest=input.dest?model.pages.find(x=>x.vid===input.dest):null;
+   if((d.paid||key==='ai_search'||input.dest)&&!dest)error('掲載中の遷移先を指定してください');
+   const run={id:newId,key,revision:(campaign?.revision||0)+1,phase:'pending',audience:field('audience',180),body:field('body',5000),rule:field('rule',600),period:field('period',120),payer,budget,share,dest:dest||null,proposalBy:actor,created:now,assessment:entry.status};
+   model.campaigns.unshift(run);
+ }else{
+   requireState(campaign&&input.id===campaign.id);
+   const c=campaign,unchanged=()=>{if(c.dest&&!model.pages.some(x=>x.vid===c.dest.vid&&x.url===c.dest.url))error('承認対象のページが変更されたため、新しい案で再承認してください',409);};
+   if(op==='return'||op==='cancel'){
+     check(model.canApprove);
+     requireState(op==='return'?c.phase==='pending':c.phase==='approved');
+     c.reason=field('reason',400);c.phase=op==='return'?'returned':'cancelled';c.returned=now;c.returnedBy=actor;
+   }else if(op==='approve'){
+     check(model.canApprove);
+     requireState(c.phase==='pending');
+     unchanged();
+     if(input.agree!=='1')error('内容、費用負担、実行条件を確認してください');
+     c.phase='approved';c.approvedBy=actor;c.approved=now;
+   }else if(op==='start'){
+     check(model.ops);requireState(c.phase==='approved'&&c.approvedBy);
+     unchanged();
+     if(!model.ready&&c.dest)error('公開・到達・受付の設定が整っていません。接続後に計測を開始してください',409);
+     c.phase='active';c.started=now;c.startedBy=actor;
+   }else if(op==='report'||op==='finish'){
+     check(model.ops);requireState(c.phase==='active');
+     const spent=amount('spent');
+     const note=field('note',600);
+     if(c.spent!=null&&spent<c.spent)error('これまでの累計費用を下回っています');
+     c.spent=spent;
+     (c.notes??=[]).push({note,spent,by:actor,at:now});
+     if(op==='finish'){c.phase='closed';c.finished=now;c.finishedBy=actor;
+       model.answers[key]={...entry,status:'weak',note:'実施記録　'+note.slice(0,300),by:actor,at:now};
+     }
+   }else error('操作を選んでください');
+ }
+ model.rev++;
+ return model;
+},profiles);
+(function mountSales(root,api,core,profiles){
+ const e=v=>String(v??'').replace(/[<>"'&]/g,z=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[z]));
+ const yen=n=>n.toLocaleString('ja-JP')+'円';
+ const logo='<b class="logo"><svg viewBox="0 0 36 34" width="32" height="30" fill="currentColor" aria-hidden="true"><path d="M0 32 16 2h9L9 32Z" fill="#36c2ac"/><path d="m15 32 12-23 5 9-7 14Z"/><path d="m28 32 5-10 3 10Z" fill="#36c2ac"/></svg>AIO</b>';
+ const marks={
+  dev:'<path d="M5 18 18 5h10L15 18l13 13H18z"/><path d="M21 18 31 8v20z" opacity=".55"/>',
+  shop:'<path d="m5 6 9 5 4 15 4-15 9-5-3 24H8z"/><path d="m15 8 3-3 3 3-3 10z"/>',
+  ec:'<path d="M25 5C10 1 1 21 8 28c6-10 12-7 13-15q1-5 4-8M28 8c-7 5-1 10-11 15q-5 3-6 8C25 36 36 15 28 8Z"/>',
+  home:'<path d="M4 17 18 4l14 13v14H21V21h-6v10H4z"/><path d="M16 17h4v-4h-4z" fill="white"/>',
+  learn:'<path d="M3 7q8-1 13 4v19q-6-5-13-4zm30 0q-8-1-13 4v19q6-5 13-4z"/><circle cx="18" cy="5" r="3"/>',
+  general:'<path d="m3 18 15-15 15 15-15 15z"/><circle cx="18" cy="18" r="6" fill="white"/>'
+ };
+ const mark=p=>`<span class="mark" style="--brand:${p.color}"><svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true" fill="currentColor">${marks[p.id]}</svg></span>`;
+ const arrow='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+ const btn=(op,label,cls='quiet',value='')=>`<button type="button" class="${cls}" data-op="${op}" data-value="${e(value)}">${label}</button>`;
+ const opt=(v,n,value)=>`<option value="${e(v)}"${v===value?' selected':''}>${e(n)}</option>`;
+ const say=(text)=>{const box=root.querySelector('[role=alert]');box.textContent=text;box.hidden=false;box.scrollIntoView({block:'nearest'});};
+ const labels=['施策診断','企画・承認','集客ページ','GA4・成果'];
+ let s=null,tab=0,filter='best',draft=null,editing=false;
+ const current=()=>s?.campaigns[0];
+ const locked=()=>['pending','approved','active'].includes(current()?.phase);
+ function home(){
+  const p=editing?s?.p:null;
+  return `<div class="intro"><h1>どの会社で試しますか？</h1><p>施策の洗い出しから、集客ページの制作、問い合わせの判定まで体験できます。</p></div>
+  <div class="start"><section class="white"><h2>商談先の情報を入力</h2>
+  <form data-form="company" autocomplete="off" novalidate>
+   <label>会社名・サービス名<input name="name" maxlength="70" required placeholder="例　株式会社青葉" value="${e(p?.name)}"></label>
+   <label>公式サイトURL<input name="url" inputmode="url" spellcheck="false" required maxlength="500" placeholder="https://aoba.example" value="${e(p?.domain)}"></label>
+   <label>業種<select name="sector" required>${opt('','業種を選択',p?.id||'')}${profiles.map(x=>opt(x.id,x.sector,p?.id)).join('')}</select></label>
+   <label id="otherField" ${p?.id==='general'?'':'hidden'}>業種名<input name="other" maxlength="36" placeholder="例　物流・倉庫" value="${e(p?.id==='general'?p.sector:'')}"></label>
+   <label>商材・サービス <small>任意</small><input name="product" maxlength="65" placeholder="未入力なら業種に合わせた例を使用" value="${e(p?.service)}"></label>
+   <button class="go wide">${editing?'変更して最初から試す':'この会社でデモを始める'} ${arrow}</button>
+   <p class="note">URLはドメイン表示用です。サイトの自動調査や入力内容の保存・送信は行いません。</p>
+  </form>${editing?btn('resume','変更せずに戻る'):''}</section>
+  <section class="examples"><h2>架空企業ですぐに試す</h2><p>業種ごとに施策と相談内容が変わります。</p>
+   ${profiles.filter(p=>p.id!=='general').map(p=>btn('sample',`${mark(p)}<span><small>${e(p.sector)}</small><strong>${e(p.name)}</strong></span>${arrow}`,'sample',p.id)).join('')}
+  </section></div>`;
+ }
+ function header(){
+  return `<header><div class="wrap">${logo}<span class="headlabel">商談デモ</span><span class="offline">外部送信なし</span>${s?btn('exit','会社を切り替える','exit'):''}</div></header>`;
+ }
+ function top(){
+  const p=s.p;
+  return `<div class="company">${mark(p)}<div><div class="sector">${s.example?'架空企業':'入力した企業'}　／　${e(p.sector)}　・　${e(p.domain)}</div><h1>${e(p.name)}</h1></div><div class="tools">${btn('edit','会社情報を変更')}${btn('again','やり直す')}</div></div>
+  <nav aria-label="デモの進行">${labels.map((label,i)=>`<button type="button" data-op="nav" data-value="${i}" ${tab===i?'aria-current="step"':''} ${(i===1&&!draft&&!locked())||(i>=2&&current()?.phase!=='active')?'disabled':''}><i>${i+1}</i>${label}</button>`).join('')}</nav>`;
+ }
+ function diagnosis(){
+  const p=s.p,answers=s.answers,targets=api.targets(s);
+  const list=filter==='best'?p.picks.map(core.item):filter==='all'?core.items:core.items.filter(d=>d.group===filter);
+  const answered=core.items.filter(a=>answers[a.id]&&answers[a.id].status!=='unknown').length;
+  const options=Object.entries(core.statuses);
+  return `<div class="grid">
+   <section class="white"><div class="row"><h2>現在の実施状況</h2><span class="counter" id="filled">${answered} / ${core.items.length} 項目</span></div>
+   <p class="note">${s.example?'業種別の仮回答を入れています。変更してお試しください。':'聞き取った項目だけ選んでください。候補がない場合は、未回答に業種例を入れて試せます。'}</p>
+   <div class="row filters"><select id="group" aria-label="表示する分野">${opt('best','この業種の重点7項目',filter)}${opt('all','全9分野・43項目',filter)}${[...new Set(core.items.map(i=>i.group))].map(n=>opt(n,n,filter)).join('')}</select>
+   ${locked()?'':btn('fill','未回答に業種例を入れる')}</div>
+   ${list.map(it=>`<div class="measure"><div><strong>${e(it.name)}</strong><small id="origin-${it.id}">${answers[it.id]?.example?'業種例　／　':''}${e(it.question)}</small></div><select aria-label="${e(it.name)}の状況" data-key="${it.id}" ${locked()?'disabled':''}>${options.map(([k,v])=>opt(k,v,answers[it.id]?.status||'unknown')).join('')}</select></div>`).join('')}
+   </section>
+   <aside><section class="navy"><small>想定する商材</small><h2>${e(p.service)}</h2><p>${e(p.audience)}に向けて、どこで相談の機会を増やせるかを考えます。</p></section>
+   <section class="white" id="targets">${candidates(targets)}</section></aside></div>`;
+ }
+ function candidates(targets){
+  if(locked())return `<h2>進行中の施策</h2><p>${e(core.item(s.key).name)}　／　${e(core.phases[current().phase])}</p>${btn('nav','企画を確認する','go',1)}`;
+  return `<h2>施策の候補　${targets.length}件</h2>${targets.length?'<p class="note">一つ選ぶと、企画と原稿を確認できます。</p>':'<p>「未実施」「実施中・改善余地あり」「休止中」を選ぶと、候補が表示されます。</p>'}
+  ${targets.map(d=>btn('plan',`<span><small>${e(core.stages[s.answers[d.id].status])}</small><strong>${e(d.name)}</strong></span>${arrow}`,'pick',d.id)).join('')}`;
+ }
+ function plan(){
+  const c=current(),p=s.p,it=core.item(s.key);
+  if(!locked()){
+   const d=draft||api.draft(s,s.key),same=c?.key===s.key;
+   return `<div class="row title"><h2>${e(it.name)}の企画案</h2>${btn('nav','施策を選び直す','quiet',0)}</div>
+    ${same&&c?.reason?`<p class="warn">差し戻し理由　${e(c.reason)}</p>`:''}
+    <form class="grid" data-form="proposal" autocomplete="off">
+     <section class="white"><h3>AIOが用意する原稿</h3><p>${e(it.task)}</p>
+      <label>届けたい相手<input name="audience" required maxlength="180" value="${e(d.audience)}"></label>
+      <label>施策の内容・案内文<textarea name="body" required maxlength="5000" rows="9">${e(d.body)}</textarea></label>
+      <label>見直し・停止条件<textarea name="rule" required maxlength="600" rows="2">${e(d.rule)}</textarea></label>
+     </section>
+     <aside><section class="white"><h3>14日間の費用条件</h3>
+      <label>媒体費の負担<select name="payer">${Object.entries(core.costs).filter(([key])=>key!=='none'||!it.paid).map(([k,v])=>opt(k,v,d.payer)).join('')}</select></label>
+      <label id="budget" ${d.payer==='none'?'hidden':''}>媒体費の上限（円）<input type="number" min="0" max="999999999" name="budget" value="${e(d.budget)}"></label>
+      <label id="share" ${d.payer==='split'?'':'hidden'}>うち企業の負担上限（円）<input type="number" min="0" max="999999999" name="share" value="${e(d.share)}"></label>
+      <label>有効問い合わせの仮単価（税抜・円）<input name="fee" type="number" required min="0" max="99999999" value="${e(d.fee??s.fee)}"></label>
+      <label>有効とする条件<textarea name="criteria" rows="3" maxlength="320" required>${e(d.criteria??p.valid)}</textarea></label>
+      <button class="go wide">企業の確認画面へ ${arrow}</button>
+      <p class="note">すべて試算用の金額です。提案は送信されません。</p>
+     </section></aside></form>`;
+  }
+  const pending=c.phase==='pending',approved=c.phase==='approved';
+  return `<div class="grid"><section class="white"><small>第${c.revision}版　／　${e(core.phases[c.phase])}</small><h2>${e(it.name)}</h2>
+   <h3>対象</h3><p>${e(c.audience)}</p><h3>施策案</h3><p class="copy">${e(c.body)}</p>
+   <h3>見直し・停止条件</h3><p>${e(c.rule)}</p>
+   ${pending?`<details><summary>修正を依頼する</summary><form data-form="return"><label>理由<textarea name="reason" maxlength="400" required></textarea></label><button class="quiet">差し戻す</button></form></details>`:''}</section>
+   <aside><section class="white"><h3>掲載企業の確認</h3>
+   <p>14日間　／　${e(core.costs[c.payer])}</p>
+   <dl>${line('媒体費の上限',yen(c.budget))}${line('うち企業負担',yen(c.share))}${line('うちAIO負担',yen(c.budget-c.share))}${line('有効1件の仮単価',yen(s.fee))}</dl>
+   <p>${e(s.criteria)}</p>
+   ${pending?`<form data-form="approve"><label class="check"><input type="checkbox" name="creative" required>施策と媒体費を承認する</label><label class="check"><input type="checkbox" name="pricing" required>仮単価と成果条件に同意する</label><button class="go wide">企業として承認する</button></form>`:
+    approved?btn('start','承認済みの施策を試す','go wide'):btn('nav','集客ページを見る','go wide',2)}
+   <p class="note">デモ内のみで有効です。契約、配信、請求は発生しません。</p></section></aside></div>`;
+ }
+ const line=(label,value)=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`;
+
+ function landing(){
+  const p=s.p,c=current();
+  return `<div class="grid"><article class="white reader" style="--brand:${p.color}">
+    <div class="row"><strong>${mark(p)} ${e(p.name)}</strong><small>広告　掲載企業のご案内</small></div>
+    <div class="cover"><small>${e(p.service)}</small><h2>${e(p.headline)}</h2></div>
+    <p>${e(p.text)}</p>
+    <h3>ご相談の前に</h3><p>${e(p.ask)}をお知らせいただくと、条件を絞り込めます。具体的な対応範囲は${e(p.name)}にご確認ください。</p>
+    <div class="row">${s.added?btn('nav','テスト相談を判定する','go',3):btn('inquire',e(p.cta)+'　'+arrow,'go')}<small>${e(p.domain)}　／　デモ用</small></div>
+    </article><aside><section class="navy"><small>施策を実行中の想定　／　14日間</small><h2>${e(core.item(c.key).name)}</h2>
+    <p>${s.added?'テスト相談を1件受け付けました。掲載企業の立場で判定をお試しください。':'読者として相談ボタンを押すと、判定待ちのテスト相談が1件入ります。'}</p>
+    ${btn('nav','GA4・成果を見る','light wide',3)}</section>
+    <section class="white"><h3>承認済みの施策案</h3><p class="copy">${e(c.body)}</p></section></aside></div>`;
+ }
+ function aiExample(t){
+  if(s.key!=='ai_search')return '';
+  // 実際の流入とは混在させず、商談デモの3件と追加したテスト相談を表示する。
+  const names=['ChatGPT','Gemini','Perplexity','ChatGPT'];
+  return `<section class="white"><h3>AI検索からの問い合わせ</h3>
+  <p class="note">架空の受付 ${t.receipts}件の内訳です。下の判定を変更すると有効件数が変わります。</p>
+  <dl>${[...new Set(names)].map(name=>{
+   const rows=s.rows.filter((_,i)=>names[i]===name);
+   return line(name,'受付 '+rows.length+'件 ／ 有効 '+rows.filter(r=>r.status==='valid').length+'件');
+  }).join('')}</dl>
+  <p class="note">AI回答での言及や引用は、流入や成果報酬には含みません。</p></section>`;
+ }
+ function results(){
+  const t=api.totals(s),c=current();
+  const series=[['記事の閲覧',t.views],['相談先へのクリック',t.clicks],['AIOの有効送客',t.arrivals],['GA4セッション',t.sessions],['GA4の相談イベント',t.events],['AIOの受付',t.receipts]];
+  return `<div class="row title"><div><h2>${e(core.item(s.key).name)}の成果</h2><small>14日間の架空データ　／　Googleへの実接続なし</small></div>
+    <div>${btn('nav','集客ページに戻る','quiet',2)} ${btn('print','商談メモを印刷・PDF保存','quiet')}</div></div>
+   <div class="grid"><div><section class="white"><h3>流入と問い合わせの照合</h3>
+   ${series.map(([name,n],i)=>`<div class="bars ${i===3||i===4?'ga':''}"><span>${name}</span><div><i style="width:${100*n/t.views}%"></i></div><strong>${n}</strong></div>`).join('')}
+   <p class="note">GA4はセッションとイベントの集計です。受付完了イベントの重複や未計測を確認し、成果報酬にはAIOで有効と判定した件数だけを使います。</p></section>
+   ${aiExample(t)}<section class="white"><div class="row"><h3>掲載企業として判定</h3><b>保留 ${t.pending}件</b></div><p class="note">${e(s.criteria)}</p>
+   ${s.rows.map((r,i)=>`<div class="measure"><p>${e(r.text)}</p><select data-row="${i}" aria-label="相談${i+1}件目の判定">${Object.entries({pending:'保留',valid:'有効',invalid:'対象外'}).map(([k,v])=>opt(k,v,r.status)).join('')}</select></div>`).join('')}
+   ${!s.added?btn('nav','読者として相談を追加','quiet',2):''}</section></div>
+   <aside><section class="navy money"><small>成果報酬の試算（税抜）</small><h2>${yen(t.fee)}</h2><p>有効 ${t.valid}件 × 仮単価 ${yen(s.fee)}</p></section>
+    <section class="white"><h3>企業側の費用</h3><dl>${line('媒体費の総額',yen(c.spent))}${line('うちAIOの負担',yen(c.spent-t.companyCost))}${line('うち企業の負担',yen(t.companyCost))}${line('成果報酬',yen(t.fee))}${line('企業の合計（税抜）',yen(t.total))}</dl>
+    <small>媒体費は上限の72%を使った例です。分担時は上限額の比率で按分しています。</small></section>
+    <section class="white"><h3>次の改善</h3><p>${e(t.next)}</p><p>判定済みの有効率　${t.validRate==null?'未算出':t.validRate+'%'}</p>
+    ${btn('improve','改善案を作成','go wide')}</section></aside></div>`;
+ }
+ function memo(){
+  const p=s.p,t=api.totals(s),c=current();
+  return `<section class="paper"><h2>${logo}　商談メモ</h2><h1>${e(p.name)}　御中</h1>
+  <p>${e(p.domain)}　／　${e(p.sector)}　／　${e(p.service)}</p>
+  <h2>${e(core.item(s.key).name)}　14日間の提案例</h2><p>対象　${e(c.audience)}</p>
+  <p class="copy">${e(c.body)}</p><p>見直し条件　${e(c.rule)}</p><h3>問い合わせの条件</h3>
+  <p>${e(s.criteria)}</p><p>媒体費上限 ${yen(c.budget)}（${e(core.costs[c.payer])}）　仮単価 ${yen(s.fee)}</p>
+  <h3>試算例　／　架空のデータ</h3>
+  <p>GA4セッション ${t.sessions}　受付 ${t.receipts}件　有効 ${t.valid}件　保留 ${t.pending}件</p>
+  <p>企業負担の媒体費 ${yen(t.companyCost)} ＋ 成果報酬 ${yen(t.fee)} ＝ 企業の合計 ${yen(t.total)}（税抜）</p>
+  <p>${e(t.next)}</p><hr><p>商談デモの例です。ウェブ調査、実績や見込みの保証、見積書、合意・請求の記録には使用できません。</p></section>`;
+ }
+ function draw(focus=''){
+  const start=!s||editing;
+  root.innerHTML=header()+`<main class="wrap">${start?'':top()}<div role="alert" hidden></div>${start?home():[diagnosis,plan,landing,results][tab]()}</main>
+   <footer class="wrap">商談デモ　／　施策の提案・計測値・費用は説明用の例です。実際の契約や配信は行いません。</footer>`+(!start&&tab===3?memo():'');
+  if(focus)root.querySelector(focus)?.focus({preventScroll:true});
+  else window.scrollTo(0,0);
+ }
+ function clear(){
+  s=null;tab=0;filter='best';draft=null;editing=false;draw();
+ }
+ function begin(p,example){
+  s=api.setup(p,example);tab=0;filter='best';draft=null;editing=false;draw();
+ }
+ const guard=fn=>ev=>{try{fn(ev);}catch(err){say(err.message);}};
+ const read=form=>Object.fromEntries(new FormData(form));
+ function keepDraft(){
+  const f=root.querySelector('form[data-form="proposal"]');
+  if(f)draft=read(f);
+ }
+ root.addEventListener('submit',guard(ev=>{
+  ev.preventDefault();
+  const f=ev.target,b=read(f);
+  switch(f.dataset.form){
+   case 'company':return begin(api.company(b),false);
+   case 'proposal':api.propose(s,b);draft=b;break;
+   case 'approve':api.approve(s,b.creative==='on',b.pricing==='on');break;
+   case 'return':api.apply(s,'return',{reason:b.reason});break;
+   default:return;
+  }
+  draw();
+ }));
+ root.addEventListener('click',guard(ev=>{
+  const b=ev.target.closest('button[data-op]');if(!b||b.disabled)return;
+  const {op,value}=b.dataset;
+  switch(op){
+   case 'sample':return begin(profiles.find(p=>p.id===value),true);
+   case 'edit':keepDraft();editing=true;break;
+   case 'resume':editing=false;break;
+   case 'exit':return clear();
+   case 'again':if(window.confirm('この会社での回答・企画・判定を初期状態に戻しますか？'))begin(s.p,s.example);return;
+   case 'fill':api.sample(s);return draw('#group');
+   case 'plan':if(!draft||s.key!==value)draft=api.draft(s,value);s.key=value;tab=1;break;
+   case 'nav':keepDraft();tab=Number(value);break;
+   case 'start':api.start(s);tab=2;break;
+   case 'inquire':api.add(s);tab=3;break;
+   case 'print':window.print();return;
+   case 'improve':{
+    const rec=api.totals(s).next,c=current();
+    if(!window.confirm('今回の架空の計測を終了し、改善案の編集に移ります。比較用に残したい場合は先に商談メモを印刷してください。'))return;
+    api.apply(s,'finish',{spent:c.spent,note:rec});s.rows=[];s.added=false;s.agreed=false;
+    draft={...draft,body:(rec+'\n\n'+c.body).slice(0,5000)};tab=1;break;
+   }
+   default:return;
+  }
+  draw();
+ }));
+ root.addEventListener('change',guard(ev=>{
+  const f=ev.target;
+  if(f.name==='sector'){
+   root.querySelector('#otherField').hidden=f.value!=='general';
+   const p=profiles.find(p=>p.id===f.value);
+   const product=root.querySelector('[name="product"]');
+   if(editing&&s.p.id!==f.value&&product.value===s.p.service)product.value='';
+   product.placeholder=p&&p.id!=='general'?'例　'+p.service:'商材やサービスを入力';
+   return;
+  }
+  if(f.name==='payer'){
+   root.querySelector('#budget').hidden=f.value==='none';
+   root.querySelector('#share').hidden=f.value!=='split';
+   return;
+  }
+  if(f.id==='group'){filter=f.value;return draw('#group');}
+  if(f.dataset.key){
+   api.assess(s,f.dataset.key,f.value);
+   root.querySelector('#origin-'+f.dataset.key).textContent=core.item(f.dataset.key).question;
+   if(!locked()&&s.key===f.dataset.key&&!core.canPlan(f.value))draft=null;
+   root.querySelector('#filled').textContent=Object.values(s.answers).filter(a=>a.status!=='unknown').length+' / '+core.items.length+' 項目';
+   root.querySelector('#targets').innerHTML=candidates(api.targets(s));
+   if(!locked()&&!draft)root.querySelector('nav button[data-value="1"]').disabled=true;
+   return;
+  }
+  if(f.dataset.row!=null){api.decide(s,Number(f.dataset.row),f.value);draw('[data-row="'+f.dataset.row+'"]');}
+ }));
+ window.addEventListener('pagehide',clear);
+ draw();
+})(document.getElementById('sales'),api,core,profiles);</script></body></html>
